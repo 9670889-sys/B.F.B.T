@@ -4,7 +4,7 @@ class Player {
   // Member Variables
   float x, y, w, h;
   float yvel, grav;
-  int pnum, health;
+  int pnum, health, score;
   PImage b1, b1f, b2, b2f, b3, b3f, b4f;
 
   // Constructor
