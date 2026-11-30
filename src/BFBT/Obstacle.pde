@@ -1,12 +1,16 @@
 // Xavier Probasco
 class Obstacle {
   //Member Variables
-  int x,y;
+  int x,y,w,h;
+  boolean top;
   PImage im;
   //constructor
-  Obstacle(int x, int y) {
+  Obstacle(int x, int y, boolean top) {
     this.x=x;
     this.y=y;
+    w = 200;
+    h = 300;
+    this.top=top;
     im=loadImage("Pillar.png");
   }
   //Member Methods
@@ -15,9 +19,13 @@ class Obstacle {
   image(im, x ,y);
   }
   void move() {
-    x=x-2;
-    if(x<=-60){
-      x=500;
+    x=x-3;
+    if(x<=-130 && top==true){
+      x=900;
+      y=int(random(-250,50));
+    } else if(x<=-130 && top==false) {
+      x=900;
+      y=int(random(200, 330));
     }
   }
 }
