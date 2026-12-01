@@ -21,7 +21,7 @@ class Item {
 
   void move() {
     if (x > -130) {
-      x = x - 3;
+      x = x - 3 - (level*2);
     } else {
       x = 920;
     }
