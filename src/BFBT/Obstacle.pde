@@ -19,13 +19,13 @@ class Obstacle {
   image(im, x ,y);
   }
   void move() {
-    x=x-3;
+    x=x-3-(level*2);
     if(x<=-130 && top==true){
       x=900;
-      y=int(random(-200,80));
+      y=int(random(-250,50));
     } else if(x<=-130 && top==false) {
       x=900;
-      y=int(random(280, 350));
+      y=int(random(200, 330));
     }
   }
 }
