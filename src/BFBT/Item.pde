@@ -20,7 +20,7 @@ class Item {
   }
 
   void move() {
-    if (x > -6000) {
+    if (x > -130) {
       x = x - 3;
     } else {
       x = 920;
