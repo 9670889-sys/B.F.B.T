@@ -1,4 +1,4 @@
-// Xander Warner
+// Xander Warner + Logan Funai
 class Scroller {
   // Member Variables
   float x, y, w, h;
@@ -13,13 +13,13 @@ class Scroller {
   // Member Method
   void display() {
     // replace rect with img
-    image(im, x, 0);
+    image(im, x, 250);
   }
   void move() {
-    if (x>-900) {
+    if (x>-450) {
       x= x-3;
     } else {
-      x=890;
+      x=1340;
     }
   }
 }
