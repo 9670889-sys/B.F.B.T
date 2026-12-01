@@ -2,7 +2,7 @@
 Button[] buttons = new Button[5];
 Player[] birds = new Player[4];
 Scroller[] backdrop = new Scroller[2];
-Item[] coin = new Item[4];
+Item[] coin = new Item[3];
 Obstacle[] top = new Obstacle[3];
 Obstacle[] bottom = new Obstacle[3];
 
@@ -34,10 +34,9 @@ void setup() {
   bottom[0] = new Obstacle(250, int(random(280, 330)), false);
   bottom[1] = new Obstacle(575, int(random(280, 330)), false);
   bottom[2] = new Obstacle(900, int(random(280, 330)), false);
-  coin[0] = new Item(900);
-  coin[1] = new Item(1500);
-  coin[2] = new Item(1900);
-  coin[3] = new Item(2700);
+  coin[0] = new Item(412);
+  coin[1] = new Item(737);
+  coin[2] = new Item(1062);
   buttons[0] = new Button(450, 350, 300);
   buttons[1] = new Button(450, 240, 150);
   buttons[2] = new Button(250, 240, 0);
@@ -83,29 +82,17 @@ void draw() {
     ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
     ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
     ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
-  if (ObsDist1<60) {
+    if (ObsDist1<=60) {
       top[0].y-=5;
       bottom[0].y+=5;
     }
-    if (ObsDist2<60) {
+    if (ObsDist2<=60) {
       top[1].y-=5;
       bottom[1].y+=5;
     }
-    if (ObsDist3<60) {
+    if (ObsDist3<=60) {
       top[2].y-=5;
       bottom[2].y+=5;
-    }
-    if (ObsDist1>100) {
-      top[0].y+=5;
-      bottom[0].y-=5;
-    }
-    if (ObsDist2>100) {
-      top[1].y+=5;
-      bottom[1].y-=5;
-    }
-    if (ObsDist3>=100) {
-      top[2].y+=5;
-      bottom[2].y-=5;
     }
     println(ObsDist1);
     println(ObsDist2);
