@@ -90,10 +90,10 @@ class Player {
 
   //Can you test and call this function in main please? Leave comments here please.
 
-  int scoreUp(int px, int py, int cx, int cy, int ps) {
-    if(dist(px, py, cx, cy)) {
+  int scoreUp(int px, int py, Item c, int ps) {
+    if (dist(px, py, c.x, c.y)<w/2+c.w/2) {
       ps +=1;
-      return ps;
     }
+    return ps;
   }
 }
