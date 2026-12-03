@@ -7,7 +7,7 @@ class Item {
   // Constructor
   Item(int x) {
     this.x = x;
-    y = random(50, 300);
+    y = random(50, 250);
     w = 600;
     h = 600;
     im = loadImage("Coins.png");
