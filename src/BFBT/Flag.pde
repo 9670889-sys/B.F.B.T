@@ -7,8 +7,8 @@ class Flag {
 
   // Constructor
   Flag() {
-    x = 2000;
-    y = 450;
+    x = 4500;
+    y = 350;
     w = 600;
     h = 600;
     im = loadImage("finishFlag.png");
