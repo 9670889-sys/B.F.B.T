@@ -4,7 +4,7 @@ class Player {
   // Member Variables
   float x, y, w, h;
   float yvel, grav;
-  int pnum, health, score;
+  int pnum, health, score, flapTime;
   PImage b1, b1f, b2, b2f, b3, b3f, b4f;
 
   // Constructor
@@ -30,33 +30,34 @@ class Player {
   // Member Method
   void display() {
     strokeWeight(0);
-    //pushMatrix();
     if (pnum == 1) {
-      if (yvel < 0) {
+      if (flapTime > 0) {
         image(b1f, x, y, w, h);
       } else {
         image(b1, x, y, w, h);
       }
     } else if (pnum == 2) {
-      if (yvel < 0) {
+      if (flapTime > 0) {
         image(b2f, x, y, w, h);
       } else {
         image(b2, x, y, w, h);
       }
     } else if (pnum == 3) {
-      if (yvel < 0) {
+      if (flapTime > 0) {
         image(b3f, x, y, w, h);
       } else {
         image(b3, x, y, w, h);
       }
     } else if (pnum == 4) {
-      if (yvel < 0) {
+      if (flapTime > 0) {
         image(b4f, x, y, w, h);
       } else {
         image(b4f, x, y, w, h);
       }
     }
-    //popMatrix();
+    while(flapTime > 0) {
+      flapTime -=1;
+    }
   }
 
   void move() {
@@ -76,6 +77,7 @@ class Player {
   void up() {
     if (screen=='p' && health == 1) {
       yvel = -3;
+      flapTime = 60;
     }
   }
 
