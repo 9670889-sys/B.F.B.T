@@ -8,7 +8,7 @@ Obstacle[] bottom = new Obstacle[3];
 Flag[] finish = new Flag[1];
 
 Boolean strt, selection, player1up, player2up, player3up, player4up, p1dies, p2dies, p3dies, p4dies;
-int players, lastFrame, health, level, score;
+int players, lastFrame, health, level, p1score, p2score, p3score, p4score;
 float ObsDist1, ObsDist2, ObsDist3;
 char screen = 's';
 
@@ -24,10 +24,10 @@ void setup() {
   lastFrame = 0;
   size(900, 500);
   finish[0] = new Flag();
-  birds[0] = new Player(400, 100, 50, 50, 1);
-  birds[1] = new Player(400, 100, 50, 50, 2);
-  birds[2] = new Player(400, 100, 50, 50, 3);
-  birds[3] = new Player(400, 100, 50, 50, 4);
+  birds[0] = new Player(400, 300, 50, 50, 1);
+  birds[1] = new Player(400, 300, 50, 50, 2);
+  birds[2] = new Player(400, 300, 50, 50, 3);
+  birds[3] = new Player(400, 300, 50, 50, 4);
   backdrop[0] = new Scroller(0);
   backdrop[1] = new Scroller(900);
   top[0] = new Obstacle(250, int(random(-100, -60)), true);
@@ -50,26 +50,12 @@ void setup() {
 }
 
 void mousePressed() {
-  if(player1up==true) {
-    birds[0].up();
-  } else if(player2up==true) {
-    birds[1].up();
-  } else if(player3up==true) {
-    birds[2].up();
-  } else if(player4up==true) {
-    birds[3].up();
-  }
+  birds[0].up();
 }
 
 void keyPressed() {
-  if (keyCode == 32 && player1up==true) {
+  if (keyCode == 32) {
     birds[0].up();
-  } else if (keyCode == 32 && player2up==true) {
-    birds[1].up();
-  } else if (keyCode == 32 && player3up==true) {
-    birds[2].up();
-  } else if (keyCode == 32 && player4up==true) {
-    birds[3].up();
   }
 }
 
@@ -186,36 +172,21 @@ void drawPlay() {
     coin[i].move();
   }
   if (player1up) {
-      birds[0].move();
-      birds[0].display();
-      if(dist(birds[0].x, birds[0].y, top[0].x, top[0].y)<=160 || dist(birds[0].x, birds[0].y, top[1].x, top[1].y)<=160 || dist(birds[0].x, birds[0].y, top[2].x, top[2].y)<=160  || dist(birds[0].x, birds[0].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[0].x, birds[0].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[0].x, birds[0].y, bottom[2].x+50, bottom[2].y-40)<=100) {
-        p1dies=true;
-        player1up=false;
-        player2up=true;
-      }
-    }
-    if (player2up) {
-      birds[1].move();
-      birds[1].display();
-      if(dist(birds[1].x, birds[1].y, top[0].x, top[0].y)<=160 || dist(birds[1].x, birds[1].y, top[1].x, top[1].y)<=160 || dist(birds[1].x, birds[1].y, top[2].x, top[2].y)<=160  || dist(birds[1].x, birds[1].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[1].x, birds[1].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[1].x, birds[1].y, bottom[2].x+50, bottom[2].y-40)<=100) {
-        p2dies=true;
-        player2up=false;
-        player3up=true;
-      }
-    }
-    if (player3up) {
-      birds[2].move();
-      birds[2].display();
-      if(dist(birds[2].x, birds[2].y, top[0].x, top[0].y)<=160 || dist(birds[2].x, birds[2].y, top[1].x, top[1].y)<=160 || dist(birds[2].x, birds[2].y, top[2].x, top[2].y)<=160  || dist(birds[2].x, birds[2].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[2].x, birds[2].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[2].x, birds[2].y, bottom[2].x+50, bottom[2].y-40)<=100) {
-        p3dies=true;
-        player3up=false;
-        player4up=true;
-      }
-    }
-    if (player4up) {
-      birds[3].move();
-      birds[3].display();
-    }
+    birds[0].move();
+    birds[0].display();
+  }
+  if (player2up) {
+    birds[1].move();
+    birds[1].display();
+  }
+  if (player3up) {
+    birds[2].move();
+    birds[2].display();
+  }
+  if (player4up) {
+    birds[3].move();
+    birds[3].display();
+  }
   fill(40, 200, 0);
   strokeWeight(0);
   rect(0, 490, 5000, 20);
@@ -224,11 +195,20 @@ void drawPlay() {
 }
 
 void drawScorePanel() {
-  text("Score: " + score, 30, 85);
+  text("Score: " + p1score, 75, 45);
 }
 
 void drawGameOver() {
-  text("Game Over. Final score: " + score, 30, 50);
+  if (p1dies && players == 1) {
+    text("Game Over. Final score: " + p1score, 30, 50);
+  }
+  if (p2dies && players == 2) {
+    if (p1score > p2score) {
+      text("Player 1 wins!!!", 250, 450);
+    } else {
+      text("Player 2 wins!!!", 250, 450);
+    }
+  }
 }
 
 void drawWin() {
