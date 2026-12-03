@@ -184,9 +184,13 @@ void drawPlay() {
     birds[2].display();
   }
   if (player4up) {
-    birds[3].move();
-    birds[3].display();
-  }
+      birds[3].move();
+      birds[3].display();
+      if(dist(birds[3].x, birds[3].y, top[0].x, top[0].y)<=160 || dist(birds[3].x, birds[3].y, top[1].x, top[1].y)<=160 || dist(birds[3].x, birds[3].y, top[2].x, top[2].y)<=160  || dist(birds[3].x, birds[3].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[3].x, birds[3].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[3].x, birds[3].y, bottom[2].x+50, bottom[2].y-40)<=100) {
+        p4dies=true;
+        player4up=false;
+      }
+    }
   fill(40, 200, 0);
   strokeWeight(0);
   rect(0, 490, 5000, 20);
