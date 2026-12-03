@@ -114,6 +114,8 @@ void draw() {
     bottom[2].move();
     backdrop[0].move();
     backdrop[1].move();
+    finish[0].move();
+    finish[0].display();
     for (int i = 0; i<coin.length; i++) {
       coin[i].display();
       coin[i].move();
@@ -134,7 +136,7 @@ void draw() {
       birds[3].move();
       birds[3].display();
     }
-    fill(40,200,0);
+    fill(40, 200, 0);
     strokeWeight(0);
     rect(0, 490, 5000, 20);
     strokeWeight(1);
