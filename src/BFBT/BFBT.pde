@@ -123,7 +123,7 @@ void draw() {
     if (player1up) {
       birds[0].move();
       birds[0].display();
-      if(dist(birds[0].x, birds[0].y, top[0].x, top[0].y)<=160 || dist(birds[0].x, birds[0].y, top[1].x, top[1].y)<=160 || dist(birds[0].x, birds[0].y, top[2].x, top[2].y)<=160  || dist(birds[0].x, birds[0].y, bottom[0].x+50, bottom[0].y-30)<=100 || dist(birds[0].x, birds[0].y, bottom[1].x+50, bottom[1].y-30)<=100 || dist(birds[0].x, birds[0].y, bottom[2].x+50, bottom[2].y-30)<=100) {
+      if(dist(birds[0].x, birds[0].y, top[0].x, top[0].y)<=160 || dist(birds[0].x, birds[0].y, top[1].x, top[1].y)<=160 || dist(birds[0].x, birds[0].y, top[2].x, top[2].y)<=160  || dist(birds[0].x, birds[0].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[0].x, birds[0].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[0].x, birds[0].y, bottom[2].x+50, bottom[2].y-40)<=100) {
         p1dies=true;
         player1up=false;
         player2up=true;
