@@ -74,7 +74,7 @@ class Player {
   }
 
   void up() {
-    if (strt && health == 1) {
+    if (screen=='p' && health == 1) {
       yvel = -3;
     }
   }
