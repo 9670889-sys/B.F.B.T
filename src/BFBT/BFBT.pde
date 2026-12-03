@@ -177,23 +177,39 @@ void drawPlay() {
   if (player1up) {
     birds[0].move();
     birds[0].display();
-    birds[0].scoreUp(coin[0], p1score);
+birds[0].scoreUp(coin[1], p1score);
+    if(dist(birds[0].x, birds[0].y, top[0].x, top[0].y)<=160 || dist(birds[0].x, birds[0].y, top[1].x, top[1].y)<=160 || dist(birds[0].x, birds[0].y, top[2].x, top[2].y)<=160  || dist(birds[0].x, birds[0].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[0].x, birds[0].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[0].x, birds[0].y, bottom[2].x+50, bottom[2].y-40)<=100) {
+        p4dies=true;
+        player4up=false;
+      }
   }
   if (player2up) {
     birds[1].move();
     birds[1].display();
-    birds[1].scoreUp(coin[1], p2score);
+birds[1].scoreUp(coin[1], p2score);
+    if(dist(birds[3].x, birds[3].y, top[0].x, top[0].y)<=160 || dist(birds[1].x, birds[1].y, top[1].x, top[1].y)<=160 || dist(birds[1].x, birds[1].y, top[2].x, top[2].y)<=160  || dist(birds[1].x, birds[1].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[1].x, birds[1].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[1].x, birds[1].y, bottom[2].x+50, bottom[2].y-40)<=100) {
+        p4dies=true;
+        player4up=false;
+      }
   }
   if (player3up) {
     birds[2].move();
     birds[2].display();
     birds[2].scoreUp(coin[1], p3score);
+    if(dist(birds[3].x, birds[3].y, top[0].x, top[0].y)<=160 || dist(birds[2].x, birds[2].y, top[1].x, top[1].y)<=160 || dist(birds[2].x, birds[2].y, top[2].x, top[2].y)<=160  || dist(birds[2].x, birds[2].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[2].x, birds[2].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[2].x, birds[2].y, bottom[2].x+50, bottom[2].y-40)<=100) {
+        p4dies=true;
+        player4up=false;
+      }
   }
   if (player4up) {
-    birds[3].move();
-    birds[3].display();
-    birds[3].scoreUp(coin[1], p4score);
-  }
+      birds[3].move();
+      birds[3].display();
+birds[3].scoreUp(coin[1], p4score);
+      if(dist(birds[3].x, birds[3].y, top[0].x, top[0].y)<=160 || dist(birds[3].x, birds[3].y, top[1].x, top[1].y)<=160 || dist(birds[3].x, birds[3].y, top[2].x, top[2].y)<=160  || dist(birds[3].x, birds[3].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[3].x, birds[3].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[3].x, birds[3].y, bottom[2].x+50, bottom[2].y-40)<=100) {
+        p4dies=true;
+        player4up=false;
+      }
+    }
   fill(40, 200, 0);
   strokeWeight(0);
   rect(0, 490, 5000, 20);
