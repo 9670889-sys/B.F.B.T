@@ -212,7 +212,7 @@ void drawGameOver() {
 }
 
 void drawWin() {
-  text("You win! Final score: " + score, 30, 50);
+  text("You win! Final score: " + p1score, 30, 50);
 }
 
 int deltaTime() {
