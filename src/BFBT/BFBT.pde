@@ -8,14 +8,17 @@ Obstacle[] bottom = new Obstacle[3];
 Flag[] finish = new Flag[1];
 
 Boolean strt, selection, player1up, player2up, player3up, player4up, p1dies, p2dies, p3dies, p4dies;
-int players, lastFrame, health, level, p1score, p2score, p3score, p4score;
+int players, lastFrame, p1health, level, p1score, p2score, p3score, p4score, p2health, p3health, p4health;
 float ObsDist1, ObsDist2, ObsDist3;
 char screen = 's';
 
 void setup() {
   noSmooth();
   imageMode(CENTER);
-  health = 1;
+  p1health = 3;
+  p1health = 3;
+  p1health = 3;
+  p1health = 3;
   level = 0;
   player1up = false;
   player2up = false;
@@ -60,14 +63,14 @@ void keyPressed() {
 }
 
 void mouseReleased() {
-  if (buttons[0].overit && screen=='s') {
+  if (buttons[0].overit) {
     screen = 'b';
   }
   if (buttons[2].overit) {
     players = players-1;
   } else if (buttons[3].overit) {
     players = players+1;
-  } else if (buttons[4].overit && screen=='b') {
+  } else if (buttons[4].overit) {
     screen = 'p';
     player1up= true;
   }
@@ -174,23 +177,23 @@ void drawPlay() {
   if (player1up) {
     birds[0].move();
     birds[0].display();
+    birds[0].scoreUp(coin[0], p1score);
   }
   if (player2up) {
     birds[1].move();
     birds[1].display();
+    birds[1].scoreUp(coin[1], p2score);
   }
   if (player3up) {
     birds[2].move();
     birds[2].display();
+    birds[2].scoreUp(coin[1], p3score);
   }
   if (player4up) {
-      birds[3].move();
-      birds[3].display();
-      if(dist(birds[3].x, birds[3].y, top[0].x, top[0].y)<=160 || dist(birds[3].x, birds[3].y, top[1].x, top[1].y)<=160 || dist(birds[3].x, birds[3].y, top[2].x, top[2].y)<=160  || dist(birds[3].x, birds[3].y, bottom[0].x+50, bottom[0].y-40)<=100 || dist(birds[3].x, birds[3].y, bottom[1].x+50, bottom[1].y-40)<=100 || dist(birds[3].x, birds[3].y, bottom[2].x+50, bottom[2].y-40)<=100) {
-        p4dies=true;
-        player4up=false;
-      }
-    }
+    birds[3].move();
+    birds[3].display();
+    birds[3].scoreUp(coin[1], p4score);
+  }
   fill(40, 200, 0);
   strokeWeight(0);
   rect(0, 490, 5000, 20);
@@ -200,6 +203,7 @@ void drawPlay() {
 
 void drawScorePanel() {
   text("Score: " + p1score, 75, 45);
+  text("Health: " + p1health, 800, 45);
 }
 
 void drawGameOver() {
