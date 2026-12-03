@@ -60,14 +60,14 @@ void keyPressed() {
 }
 
 void mouseReleased() {
-  if (buttons[0].overit) {
+  if (buttons[0].overit && screen=='s') {
     screen = 'b';
   }
   if (buttons[2].overit) {
     players = players-1;
   } else if (buttons[3].overit) {
     players = players+1;
-  } else if (buttons[4].overit) {
+  } else if (buttons[4].overit && screen=='b') {
     screen = 'p';
     player1up= true;
   }
