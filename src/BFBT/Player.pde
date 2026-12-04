@@ -18,6 +18,7 @@ class Player {
     grav = 5;
     health = 1;
     score = 0;
+    flapTime = 0;
     b1 = loadImage("BrawlerBird1.gif");
     b1f = loadImage("BrawlerBird1Flap.gif");
     b2 = loadImage("BrawlerBird2.gif");
@@ -55,7 +56,7 @@ class Player {
         image(b4f, x, y, w, h);
       }
     }
-    while(flapTime > 0) {
+    if(flapTime > 0) {
       flapTime -=1;
     }
   }
@@ -77,7 +78,9 @@ class Player {
   void up() {
     if (screen=='p' && health == 1) {
       yvel = -3;
-      flapTime = 60;
+      flapTime = 0;
+      flapTime = 10;
+      println(flapTime);
     }
   }
 
@@ -89,8 +92,6 @@ class Player {
       return false;
     }
   }
-
-  //Can you test and call this function in main please? Leave comments here please.
 
   int scoreUp(Item c, int ps) {
     if (dist(x, y, c.x, c.y)<w/2+c.w/2) {
