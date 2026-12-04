@@ -21,6 +21,6 @@ class Flag {
   }
 
   void move() {
-    x = x - 3 - (level*2);
+    x = x - 3 - (level*.5);
   }
 }
