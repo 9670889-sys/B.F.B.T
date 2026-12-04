@@ -68,8 +68,8 @@ class Player {
     //change velocity and position and cap speed
     if (yvel > 5) {
       yvel = 5;
-    } else if (y >= height - h/2) {
-      y = height - h/2;
+    } else if (y >= 470.0) {
+      y = 470.0;
     }
     yvel += deltaTime*grav;
     y += yvel;
@@ -78,14 +78,13 @@ class Player {
   void up() {
     if (screen=='p' && health == 1) {
       yvel = -3;
-      flapTime = 0;
       flapTime = 10;
       println(flapTime);
     }
   }
 
   boolean isHit(Obstacle o) {
-    if (abs(x - o.x) == w/2 + o.w/2 || abs(y - o.y) == h/2 + o.h/2 || y >= height - h/2) {
+    if (abs(x - o.x) == w/2 + o.w/2 || abs(y - o.y) == h/2 + o.h/2 || y >= 475) {
       health = 0;
       return true;
     } else {
