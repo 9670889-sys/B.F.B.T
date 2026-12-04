@@ -19,7 +19,7 @@ class Obstacle {
   image(im, x ,y);
   }
   void move() {
-    x=x-3-(level*2);
+    x=x-3-(level*.5);
     if(x<=-130 && top==true){
       x=900;
       y=int(random(-250,50));
