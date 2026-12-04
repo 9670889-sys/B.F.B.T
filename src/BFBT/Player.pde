@@ -84,7 +84,7 @@ class Player {
   }
 
   boolean isHit(Obstacle o) {
-    if (abs(x - o.x) == w/2 + o.w/2 || abs(y - o.y) == h/2 + o.h/2 || y >= 475) {
+    if (abs(x - o.x) <= w/2 + o.w/2 || abs(y - o.y) <= h/2 + o.h/2 || y >= 475) {
       health = 0;
       return true;
     } else {
