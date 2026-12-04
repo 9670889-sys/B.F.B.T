@@ -7,8 +7,8 @@ Obstacle[] top = new Obstacle[3];
 Obstacle[] bottom = new Obstacle[3];
 Flag[] finish = new Flag[1];
 
-Boolean strt, selection, player1up, player2up, player3up, player4up, p1dies, p2dies, p3dies, p4dies;
-int players, lastFrame, p1health, level, p1score, p2score, p3score, p4score, p2health, p3health, p4health;
+Boolean strt, selection, player1up, player2up, player3up, player4up;
+int players, lastFrame, level;
 float ObsDist1, ObsDist2, ObsDist3;
 char screen = 's';
 PImage imd;
@@ -17,10 +17,6 @@ void setup() {
   noSmooth();
   imageMode(CENTER);
   imd=loadImage("YAY.gif");
-  p1health = 3;
-  p1health = 3;
-  p1health = 3;
-  p1health = 3;
   level = 0;
   player1up = false;
   player2up = false;
@@ -56,7 +52,9 @@ void setup() {
 }
 
 void mousePressed() {
-  birds[0].up();
+  if (birds[0].health>=1) {
+    birds[0].up();
+  }
 }
 
 void keyPressed() {
@@ -78,7 +76,7 @@ void mouseReleased() {
     player1up= true;
   }
   if (buttons[5].overit) {
-    if (p1score > 4) {
+    if (birds[0].score > 4) {
       screen = 'w';
     } else {
       screen = 'g';
@@ -87,7 +85,7 @@ void mouseReleased() {
 }
 
 void draw() {
-  println(p1score);
+  println(birds[0].score);
   fill(0);
   rectMode(CENTER);
   textAlign(CENTER);
@@ -193,22 +191,22 @@ void drawPlay() { //Logan Funai
   if (player1up) {
     birds[0].move();
     birds[0].display();
-    birds[0].scoreUp(coin[0], p1score);
+    birds[0].scoreUp(coin[0], birds[0].score);
   }
   if (player2up) {
     birds[1].move();
     birds[1].display();
-    birds[1].scoreUp(coin[1], p2score);
+    birds[1].scoreUp(coin[1], birds[1].score);
   }
   if (player3up) {
     birds[2].move();
     birds[2].display();
-    birds[2].scoreUp(coin[1], p3score);
+    birds[2].scoreUp(coin[1], birds[2].score);
   }
   if (player4up) {
     birds[3].move();
     birds[3].display();
-    birds[3].scoreUp(coin[1], p4score);
+    birds[3].scoreUp(coin[1], birds[3].score);
   }
   fill(40, 200, 0);
   strokeWeight(0);
@@ -220,8 +218,8 @@ void drawPlay() { //Logan Funai
 }
 
 void drawScorePanel() { //Logan Funai
-  text("Score: " + p1score, 75, 45);
-  text("Health: " + p1health, 800, 45);
+  text("Score: " + birds[0].score, 75, 45);
+  text("Health: " + birds[0].health, 800, 45);
 }
 
 void drawGameOver() { //Logan Funai
@@ -229,10 +227,10 @@ void drawGameOver() { //Logan Funai
   rect(250, 450, 2000, 999);
   fill(255);
   if (players == 1) {
-    text("Game Over. Final score: " + p1score, 450, 90);
+    text("Game Over. Final score: " + birds[0].score, 450, 90);
   }
   if (players == 2) {
-    if (p1score > p2score) {
+    if (birds[0].score > birds[1].score) {
       text("Player 1 wins!!!", 250, 450);
     } else {
       text("Player 2 wins!!!", 250, 450);
@@ -241,7 +239,7 @@ void drawGameOver() { //Logan Funai
 }
 
 void drawWin() { //Logan Funai
-  text("You win! Final score: " + p1score, 30, 50);
+  text("You win! Final score: " + birds[0].score, 30, 50);
   image(imd, 250, 450);
 }
 
