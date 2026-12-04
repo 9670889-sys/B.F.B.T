@@ -1,5 +1,5 @@
 //Logan Funai| Birds of a Feather, Brawl Together | 10/27/2026 | Computer Programing 1
-Button[] buttons = new Button[5];
+Button[] buttons = new Button[6];
 Player[] birds = new Player[4];
 Scroller[] backdrop = new Scroller[2];
 Item[] coin = new Item[3];
@@ -18,9 +18,9 @@ void setup() {
   imageMode(CENTER);
   imd=loadImage("YAY.gif");
   p1health = 3;
-  p2health = 3;
-  p3health = 3;
-  p4health = 3;
+  p1health = 3;
+  p1health = 3;
+  p1health = 3;
   level = 0;
   player1up = false;
   player2up = false;
@@ -29,10 +29,10 @@ void setup() {
   lastFrame = 0;
   size(900, 500);
   finish[0] = new Flag();
-  birds[0] = new Player(400, 100, 50, 50, 1);
-  birds[1] = new Player(400, 100, 50, 50, 2);
-  birds[2] = new Player(400, 100, 50, 50, 3);
-  birds[3] = new Player(400, 100, 50, 50, 4);
+  birds[0] = new Player(400, 300, 50, 50, 1);
+  birds[1] = new Player(400, 300, 50, 50, 2);
+  birds[2] = new Player(400, 300, 50, 50, 3);
+  birds[3] = new Player(400, 300, 50, 50, 4);
   backdrop[0] = new Scroller(0);
   backdrop[1] = new Scroller(900);
   top[0] = new Obstacle(250, int(random(-100, -60)), true);
@@ -49,38 +49,19 @@ void setup() {
   buttons[2] = new Button(250, 240, 0);
   buttons[3] = new Button(650, 240, 0);
   buttons[4] = new Button(450, 400, 300);
+  buttons[5] = new Button(750, 200, 300);
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
 }
 
 void mousePressed() {
-  if (player1up==true) {
-    birds[0].up();
-  }
-  if (player2up==true) {
-    birds[1].up();
-  }
-  if (player3up==true) {
-    birds[2].up();
-  }
-  if (player4up==true) {
-    birds[3].up();
-  }
+  birds[0].up();
 }
 
 void keyPressed() {
-  if (keyCode == 32 && player1up==true) {
+  if (keyCode == 32) {
     birds[0].up();
-  }
-  if (keyCode == 32 && player2up==true) {
-    birds[1].up();
-  }
-  if (keyCode == 32 && player3up==true) {
-    birds[2].up();
-  }
-  if (keyCode == 32 && player4up==true) {
-    birds[3].up();
   }
 }
 
@@ -88,17 +69,25 @@ void mouseReleased() {
   if (buttons[0].overit) {
     screen = 'b';
   }
-  if (buttons[2].overit && screen=='b') {
+  if (buttons[2].overit) {
     players = players-1;
-  } if (buttons[3].overit && screen=='b') {
+  } else if (buttons[3].overit) {
     players = players+1;
-  } if (buttons[4].overit && screen=='b') {
+  } else if (buttons[4].overit) {
     screen = 'p';
     player1up= true;
+  }
+  if (buttons[5].overit) {
+    if (p1score > 4) {
+      screen = 'w';
+    } else {
+      screen = 'g';
+    }
   }
 }
 
 void draw() {
+  println(p1score);
   fill(0);
   rectMode(CENTER);
   textAlign(CENTER);
@@ -122,7 +111,7 @@ void draw() {
   }
 }
 
-void drawStart() {
+void drawStart() { //Logan Funai
   background(50, 170, 50);
   textSize(80);
   strokeWeight(8);
@@ -132,12 +121,10 @@ void drawStart() {
   text("BRAWL TOGETHER", 450, 200);
   strokeWeight(1);
   buttons[0].display(true, "Start");
-  if (player1up==false && player2up==false && player3up==false && player4up==false) {
-    buttons[0].pressCheck();
-  }
+  buttons[0].pressCheck();
 }
 
-void drawSelect() {
+void drawSelect() { //Logan Funai
   background(225, 120, 30);
   textSize(110);
   text("PLAYERS", 450, 100);
@@ -150,14 +137,18 @@ void drawSelect() {
   buttons[2].display(true, "-");
   buttons[3].display(true, "+");
   buttons[4].display(true, "Start");
-  if (player1up==false && player2up==false && player3up==false && player4up==false) {
-    for (int i = 1; i<buttons.length; i++) {
-      buttons[i].pressCheck();
-    }
+  for (int i = 1; i<buttons.length; i++) {
+    buttons[i].pressCheck();
   }
 }
 
-void drawPlay() {
+void drawPlay() { //Logan Funai
+  birds[0].isHit(top[0]);
+  birds[0].isHit(top[1]);
+  birds[0].isHit(top[2]);
+  birds[0].isHit(bottom[0]);
+  birds[0].isHit(bottom[1]);
+  birds[0].isHit(bottom[2]);
   background(128);
   backdrop[0].display();
   backdrop[1].display();
@@ -203,81 +194,44 @@ void drawPlay() {
     birds[0].move();
     birds[0].display();
     birds[0].scoreUp(coin[0], p1score);
-    if (dist(birds[0].x, birds[0].y, top[0].x+20, top[0].y+30)<=130 || dist(birds[0].x, birds[0].y, top[1].x+20, top[1].y+30)<=130 || dist(birds[0].x, birds[0].y, top[2].x+20, top[2].y+30)<=130 || dist(birds[0].x, birds[0].y, bottom[0].x+20, bottom[0].y-100)<=60 || dist(birds[0].x, birds[0].y, bottom[1].x+20, bottom[1].y-100)<=60 || dist(birds[0].x, birds[0].y, bottom[2].x+20, bottom[2].y-100)<=60) {
-      p1health-=1;
-      p1dies=true;
-      player1up=false;
-      if(players>=2) {
-      player2up=true;
-      } else {
-        screen='g';
-      }
-    }
   }
   if (player2up) {
     birds[1].move();
     birds[1].display();
-    birds[1].scoreUp(coin[0], p1score);
-    player1up=false;
-    if (dist(birds[1].x, birds[1].y, top[0].x+20, top[0].y+30)<=130 || dist(birds[1].x, birds[1].y, top[1].x+20, top[1].y+30)<=130 || dist(birds[1].x, birds[1].y, top[2].x+20, top[2].y+30)<=130 || dist(birds[1].x, birds[1].y, bottom[0].x+20, bottom[0].y-100)<=60 || dist(birds[1].x, birds[1].y, bottom[1].x+20, bottom[1].y-100)<=60 || dist(birds[1].x, birds[1].y, bottom[2].x+20, bottom[2].y-100)<=60) {
-      p2health-=1;
-      p2dies=true;
-      player2up=false;
-      if(players>=3) {
-      player3up=true;
-      } else {
-        screen='g';
-      }
-    }
+    birds[1].scoreUp(coin[1], p2score);
   }
   if (player3up) {
     birds[2].move();
     birds[2].display();
-    birds[2].scoreUp(coin[0], p1score);
-    player1up=false;
-    player2up=false;
-    if (dist(birds[2].x, birds[2].y, top[0].x+20, top[0].y+30)<=130 || dist(birds[2].x, birds[2].y, top[1].x+20, top[1].y+30)<=130 || dist(birds[2].x, birds[2].y, top[2].x+20, top[2].y+30)<=130 || dist(birds[2].x, birds[2].y, bottom[0].x+20, bottom[0].y-100)<=60 || dist(birds[2].x, birds[2].y, bottom[1].x+20, bottom[1].y-100)<=60 || dist(birds[2].x, birds[2].y, bottom[2].x+20, bottom[2].y-100)<=60) {
-      p3health-=1;
-      p3dies=true;
-      player3up=false;
-      if(players==4) {
-      player4up=true;
-      } else {
-        screen='g';
-      }
-    }
+    birds[2].scoreUp(coin[1], p3score);
   }
   if (player4up) {
     birds[3].move();
     birds[3].display();
-    birds[3].scoreUp(coin[0], p1score);
-    player1up=false;
-    player2up=false;
-    player3up=false;
-    if (dist(birds[3].x, birds[3].y, top[0].x+20, top[0].y+30)<=130 || dist(birds[3].x, birds[3].y, top[1].x+20, top[1].y+30)<=130 || dist(birds[3].x, birds[3].y, top[2].x+20, top[2].y+30)<=130 || dist(birds[3].x, birds[3].y, bottom[0].x+20, bottom[0].y-100)<=60 || dist(birds[3].x, birds[3].y, bottom[1].x+20, bottom[1].y-100)<=60 || dist(birds[3].x, birds[3].y, bottom[2].x+20, bottom[2].y-100)<=60) {
-      p4health-=1;
-      p4dies=true;
-      player4up=false;
-      screen='g';
-    }
+    birds[3].scoreUp(coin[1], p4score);
   }
   fill(40, 200, 0);
   strokeWeight(0);
   rect(0, 490, 5000, 20);
   strokeWeight(1);
   drawScorePanel();
+  buttons[5].display(true, "End now");
+  buttons[5].pressCheck();
 }
 
-void drawScorePanel() {
+void drawScorePanel() { //Logan Funai
   text("Score: " + p1score, 75, 45);
   text("Health: " + p1health, 800, 45);
 }
 
-void drawGameOver() {
-  if (p1dies && players == 1) {
-    text("Game Over. Final score: " + p1score, 30, 50);
+void drawGameOver() { //Logan Funai
+  background(128);
+  rect(250, 450, 2000, 999);
+  fill(255);
+  if (players == 1) {
+    text("Game Over. Final score: " + p1score, 450, 90);
   }
-  if (players >= 2) {
+  if (players == 2) {
     if (p1score > p2score) {
       text("Player 1 wins!!!", 250, 450);
     } else {
@@ -286,7 +240,7 @@ void drawGameOver() {
   }
 }
 
-void drawWin() {
+void drawWin() { //Logan Funai
   text("You win! Final score: " + p1score, 30, 50);
   image(imd, 250, 450);
 }
