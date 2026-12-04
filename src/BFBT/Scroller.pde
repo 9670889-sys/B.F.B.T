@@ -17,7 +17,7 @@ class Scroller {
   }
   void move() {
     if (x>-450) {
-      x= x-3-(level*2);
+      x= x-3-(level*.5);
     } else {
       x=1340;
     }
