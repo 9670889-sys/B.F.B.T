@@ -1,7 +1,7 @@
 // Xavier Probasco
 class Obstacle {
   //Member Variables
-  int x,y,w,h;
+  float x,y,w,h;
   boolean top;
   PImage im;
   //constructor
