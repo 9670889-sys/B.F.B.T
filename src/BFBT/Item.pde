@@ -19,13 +19,6 @@ class Item {
     println(x);
     image(im, x, y, w, h);
   }
-  boolean isHit(Obstacle o) {
-    if ((abs(x - o.x) <= 50 && abs(y - o.y) <= 150) || y >= 475) {
-      return true;
-    } else {
-      return false;
-    }
-  }
   
 void move() {
     if (x > -130) {
