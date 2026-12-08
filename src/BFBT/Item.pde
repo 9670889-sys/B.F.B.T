@@ -12,6 +12,13 @@ class Item {
     h = 600;
     im = loadImage("Coins.png");
   }
+  
+  boolean isHit(Obstacle o) {
+    if ((abs(x - o.x) <= 50 && abs(y - o.y) <= 150) || y >= 475) {
+      health = 0;
+      return true;
+    } else {
+      return false;
 
   // Member Methods
   void display() {
