@@ -19,7 +19,7 @@ class Item {
     println(x);
     image(im, x, y, w, h);
   }
-  boolean isHit(Obstacle o) {
+  boolean isHit(Item i) {
     if ((abs(x - o.x) <= 50 && abs(y - o.y) <= 150) || y >= 475) {
       health = 0;
       return true;
