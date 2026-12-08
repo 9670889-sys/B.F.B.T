@@ -19,16 +19,15 @@ class Item {
     println(x);
     image(im, x, y, w, h);
   }
-  boolean isHit(Item i) {
+  boolean isHit(Obstacle o) {
     if ((abs(x - o.x) <= 50 && abs(y - o.y) <= 150) || y >= 475) {
-      health = 0;
       return true;
     } else {
       return false;
     }
   }
   
-}void move() {
+void move() {
     if (x > -130) {
       x = x - 3 - (level*.5);
     } else {
