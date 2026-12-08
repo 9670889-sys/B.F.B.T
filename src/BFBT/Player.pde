@@ -56,7 +56,7 @@ class Player {
         image(b4f, x, y, w, h);
       }
     }
-    if(flapTime > 0) {
+    if (flapTime > 0) {
       flapTime -=1;
     }
   }
@@ -86,16 +86,10 @@ class Player {
   boolean isHit(Obstacle o) {
     if ((abs(x - o.x) <= 50 && abs(y - o.y) <= 150) || y >= 475) {
       health = 0;
+      yvel = 0;
       return true;
     } else {
       return false;
     }
-  }
-
-  int scoreUp(Item c, int ps) {
-    if (dist(x, y, c.x, c.y)<w/2+c.w/2) {
-      ps +=1;
-    }
-    return ps;
   }
 }
