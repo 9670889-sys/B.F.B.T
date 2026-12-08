@@ -6,7 +6,6 @@ Item[] coin = new Item[3];
 Obstacle[] top = new Obstacle[3];
 Obstacle[] bottom = new Obstacle[3];
 Flag[] finish = new Flag[1];
-Timer countDown;
 
 Boolean strt, selection, player1up, player2up, player3up, player4up;
 int players, lastFrame, level;
@@ -52,7 +51,7 @@ void setup() {
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
   birds[0].score = 3;
-  countDown = new Timer(5000);
+
 }
 
 void mousePressed() {
