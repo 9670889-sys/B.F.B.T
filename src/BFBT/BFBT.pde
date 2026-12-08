@@ -211,6 +211,10 @@ void drawPlay() { //Logan Funai
   for (int i = 0; i<coin.length; i++) {
     coin[i].display();
     coin[i].move();
+     for (int j = 0; j<birds.length; j++) {
+      if (coin[i].collected(birds[j])) {
+      }
+    }
   }
    if (player1up) {
     birds[0].move();
