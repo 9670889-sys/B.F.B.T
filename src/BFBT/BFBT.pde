@@ -266,6 +266,9 @@ void drawPlay() { //Logan Funai
   drawScorePanel();
   buttons[5].display(true, "End now");
   buttons[5].pressCheck();
+if (player1up==false && player2up==false && player3up==false && player4up==false) {
+    screen='g';
+  }
 }
 
 void drawScorePanel() { //Logan Funai
