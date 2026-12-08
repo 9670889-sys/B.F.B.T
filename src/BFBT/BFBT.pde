@@ -1,5 +1,5 @@
 //Logan Funai| Birds of a Feather, Brawl Together | 10/27/2026 | Computer Programing 1
-Button[] buttons = new Button[7];
+Button[] buttons = new Button[6];
 Player[] birds = new Player[4];
 Scroller[] backdrop = new Scroller[2];
 Item[] coin = new Item[3];
@@ -46,12 +46,10 @@ void setup() {
   buttons[3] = new Button(650, 240, 0);
   buttons[4] = new Button(450, 400, 300);
   buttons[5] = new Button(750, 200, 300);
-  buttons[6] = new Button(450, 200, 300);
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
   birds[0].score = 3;
-
 }
 
 void mousePressed() {
@@ -69,9 +67,6 @@ void keyPressed() {
 void mouseReleased() {
   if (buttons[0].overit) {
     screen = 'b';
-  }
-  if (buttons[6].overit) {
-    screen = 's';
   }
   if (buttons[2].overit) {
     players = players-1;
@@ -155,6 +150,15 @@ void drawSelect() { //Logan Funai
 
 void drawPlay() { //Logan Funai
 
+  if (birds[0].health == 0) {
+    if (players == 1) {
+      if (birds[0].score>=5) {
+        screen = 'w';
+      } else {
+        screen = 'g';
+      }
+    }
+  }
   birds[0].isHit(top[0]);
   birds[0].isHit(top[1]);
   birds[0].isHit(top[2]);
@@ -272,8 +276,6 @@ void drawScorePanel() { //Logan Funai
 void drawGameOver() { //Logan Funai
   background(128);
   rect(250, 450, 2000, 999);
-  buttons[6].display(true, "Start Over?");
-  buttons[6].pressCheck();
   fill(255);
   if (players == 1) {
     text("Game Over. Final score: " + birds[0].score, 450, 90);
@@ -289,10 +291,8 @@ void drawGameOver() { //Logan Funai
 
 void drawWin() { //Logan Funai
   rect(450, 250, 1000, 1000);
-  fill(255);
-  buttons[6].display(true, "Start Over?");
-  buttons[6].pressCheck();
   strokeWeight(5);
+  fill(255);
   text("You win! Final score: " + birds[0].score, 430, 250);
   fill(0);
   image(imd, 250, 450);
