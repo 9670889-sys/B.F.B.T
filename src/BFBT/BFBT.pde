@@ -49,6 +49,7 @@ void setup() {
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
+  birds[0].score = 9;
 }
 
 void mousePressed() {
@@ -266,7 +267,11 @@ void drawGameOver() { //Logan Funai
 }
 
 void drawWin() { //Logan Funai
-  text("You win! Final score: " + birds[0].score, 30, 50);
+rect(450,250,1000,1000);
+fill(255);
+strokeWeight(5);
+  text("You win! Final score: " + birds[0].score, 430, 250);
+  fill(0);
   image(imd, 250, 450);
 }
 
