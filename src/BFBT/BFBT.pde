@@ -1,5 +1,5 @@
 //Logan Funai| Birds of a Feather, Brawl Together | 10/27/2026 | Computer Programing 1
-Button[] buttons = new Button[6];
+Button[] buttons = new Button[5];
 Player[] birds = new Player[4];
 Scroller[] backdrop = new Scroller[2];
 Item[] coin = new Item[3];
@@ -45,7 +45,6 @@ void setup() {
   buttons[2] = new Button(250, 240, 0);
   buttons[3] = new Button(650, 240, 0);
   buttons[4] = new Button(450, 400, 300);
-  buttons[5] = new Button(750, 200, 300);
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
@@ -94,13 +93,6 @@ void mouseReleased() {
   } else if (buttons[4].overit && screen=='b') {
     screen = 'p';
     player1up= true;
-  }
-  if (buttons[5].overit && screen =='p') {
-    if (birds[0].score > 4) {
-      screen = 'w';
-    } else {
-      screen = 'g';
-    }
   }
 }
 
@@ -287,8 +279,6 @@ void drawPlay() { //Logan Funai
   rect(0, 490, 5000, 20);
   strokeWeight(1);
   drawScorePanel();
-  buttons[5].display(true, "End now");
-  buttons[5].pressCheck();
 if (player1up==false && player2up==false && player3up==false && player4up==false) {
     screen='g';
   }
