@@ -33,7 +33,7 @@ class Item {
   }
 
   boolean collected(Player p) {
-    if (dist(x, y, p.x, p.y) < 50) {
+    if (dist(x, y, p.x, p.y) < 23) {
       if (!hit) {
         println("YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY");
         p.score += 1;
