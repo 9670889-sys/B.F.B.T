@@ -84,7 +84,8 @@ void keyPressed() {
 
 void mouseReleased() {
   if (buttons[0].overit && screen=='s') {
-    screen = 'b';
+    screen = 'p';
+    player1up = true;
   }
   if (buttons[2].overit && screen=='b') {
     players = players-1;
