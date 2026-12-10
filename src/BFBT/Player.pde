@@ -68,8 +68,11 @@ class Player {
     //change velocity and position and cap speed
     if (yvel > 5) {
       yvel = 5;
-    } else if (y >= 470.0) {
+    }
+    if (y >= 470.0) {
       y = 470.0;
+    } else if (y < 15) {
+      y = 15.0;
     }
     yvel += deltaTime*grav;
     y += yvel;
@@ -84,7 +87,7 @@ class Player {
   }
 
   boolean isHit(Obstacle o) {
-    if ((abs(x - o.x) <= 50 && abs(y - o.y) <= 150) || y >= 475) {
+    if ((abs(x - o.x) <= 37 && abs(y - o.y) <= 150) || y >= 475) {
       health = 0;
       yvel = 0;
       return true;
