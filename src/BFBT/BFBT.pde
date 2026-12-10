@@ -53,30 +53,30 @@ void setup() {
 }
 
 void mousePressed() {
-  if (birds[0].health>=1) {
+  if (birds[0].health>=1 && screen=='p') {
     birds[0].up();
   }
 }
 
 void keyPressed() {
-  if (keyCode == 32) {
+  if (keyCode == 32 && screen=='p') {
     birds[0].up();
   }
 }
 
 void mouseReleased() {
-  if (buttons[0].overit) {
+  if (buttons[0].overit && screen=='s') {
     screen = 'b';
   }
-  if (buttons[2].overit) {
+  if (buttons[2].overit && screen=='b') {
     players = players-1;
-  } else if (buttons[3].overit) {
+  } else if (buttons[3].overit && screen=='b') {
     players = players+1;
-  } else if (buttons[4].overit) {
+  } else if (buttons[4].overit && screen=='b') {
     screen = 'p';
     player1up= true;
   }
-  if (buttons[5].overit) {
+  if (buttons[5].overit && screen =='p') {
     if (birds[0].score > 4) {
       screen = 'w';
     } else {
@@ -219,7 +219,7 @@ void drawPlay() { //Logan Funai
    if (player1up) {
     birds[0].move();
     birds[0].display();
-    birds[0].scoreUp(coin[0], birds[0].score);
+    //birds[0].scoreUp(coin[0], birds[0].score);
     if (birds[0].isHit(bottom[0])==true || birds[0].isHit(bottom[1])==true || birds[0].isHit(bottom[2])==true || birds[0].isHit(top[0])==true || birds[0].isHit(top[1])==true || birds[0].isHit(top[2])==true) {
       player1up=false;
       if (players>=2) {
@@ -230,7 +230,7 @@ void drawPlay() { //Logan Funai
   if (player2up) {
     birds[1].move();
     birds[1].display();
-    birds[1].scoreUp(coin[0], birds[1].score);
+    //birds[1].scoreUp(coin[0], birds[1].score);
     if (birds[1].isHit(bottom[0])==true || birds[1].isHit(bottom[1])==true || birds[1].isHit(bottom[2])==true || birds[1].isHit(top[0])==true || birds[1].isHit(top[1])==true || birds[1].isHit(top[2])==true) {
       player1up=false;
       player2up=false;
@@ -242,7 +242,7 @@ void drawPlay() { //Logan Funai
  if (player3up) {
     birds[2].move();
     birds[2].display();
-    birds[2].scoreUp(coin[0], birds[2].score);
+    //birds[2].scoreUp(coin[0], birds[2].score);
     if (birds[2].isHit(bottom[0])==true || birds[2].isHit(bottom[1])==true || birds[2].isHit(bottom[2])==true || birds[2].isHit(top[0])==true || birds[2].isHit(top[1])==true || birds[2].isHit(top[2])==true) {
       player1up=false;
       player2up=false;
@@ -255,7 +255,7 @@ void drawPlay() { //Logan Funai
   if (player4up) {
     birds[3].move();
     birds[3].display();
-    birds[3].scoreUp(coin[0], birds[3].score);
+    //birds[3].scoreUp(coin[0], birds[3].score);
     if (birds[3].isHit(bottom[0])==true || birds[3].isHit(bottom[1])==true || birds[3].isHit(bottom[2])==true || birds[3].isHit(top[0])==true || birds[3].isHit(top[1])==true || birds[3].isHit(top[2])==true) {
       player1up=false;
       player2up=false;
