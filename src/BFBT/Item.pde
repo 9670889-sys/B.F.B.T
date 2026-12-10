@@ -29,7 +29,7 @@ void move() {
   }
 
  boolean collected(Player p) {
-  if (dist(x, y, p.x, p.y) < 100) {
+  if (dist(x, y, p.x, p.y) < 50) {
     p.score += 1;
     x = 900; 
     y = random(50, 250);
