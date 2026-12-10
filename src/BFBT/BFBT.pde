@@ -29,8 +29,8 @@ void setup() {
   birds[1] = new Player(400, 100, 50, 50, 2);
   birds[2] = new Player(400, 100, 50, 50, 3);
   birds[3] = new Player(400, 100, 50, 50, 4);
-  backdrop[0] = new Scroller(0);
-  backdrop[1] = new Scroller(900);
+  backdrop[0] = new Scroller(0, 1);
+  backdrop[1] = new Scroller(900, 1);
   top[0] = new Obstacle(1250, int(random(-100, -60)), true);
   top[1] = new Obstacle(1575, int(random(-100, -60)), true);
   top[2] = new Obstacle(1900, int(random(-100, -60)), true);
