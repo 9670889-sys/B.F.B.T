@@ -29,11 +29,13 @@ void move() {
   }
 
  boolean collected(Player p) {
-    if (dist(x, y, p.x, p.y)<100) {
-      p.score += 0.1;
-      return true;
-    } else {
-      return false;
-    }
+  if (dist(x, y, p.x, p.y) < 100) {
+    p.score += 1;
+    x = 900; 
+    y = random(50, 250);
+    return true;
+  } else {
+    return false;
   }
+}
 }
