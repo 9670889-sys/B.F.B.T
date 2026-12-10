@@ -30,7 +30,7 @@ void move() {
 
  boolean collected(Player p) {
     if (dist(x, y, p.x, p.y)<100) {
-      p.score +=1;
+      p.score += 0.1;
       return true;
     } else {
       return false;
