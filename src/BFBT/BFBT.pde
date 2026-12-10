@@ -1,6 +1,6 @@
 //Logan Funai| Birds of a Feather, Brawl Together | 10/27/2026 | Computer Programing 1
 Button[] buttons = new Button[6];
-Player[] birds = new Player[4];
+Player[] birds = new Player[1];
 Scroller[] backdrop = new Scroller[2];
 Item[] coin = new Item[3];
 Obstacle[] top = new Obstacle[3];
@@ -26,11 +26,11 @@ void setup() {
   size(900, 500);
   finish[0] = new Flag();
   birds[0] = new Player(400, 100, 50, 50, 1);
-  birds[1] = new Player(400, 100, 50, 50, 2);
-  birds[2] = new Player(400, 100, 50, 50, 3);
-  birds[3] = new Player(400, 100, 50, 50, 4);
-  backdrop[0] = new Scroller(0, 1);
-  backdrop[1] = new Scroller(900, 1);
+  //birds[1] = new Player(400, 100, 50, 50, 2);
+  //birds[2] = new Player(400, 100, 50, 50, 3);
+  //birds[3] = new Player(400, 100, 50, 50, 4);
+  backdrop[0] = new Scroller(0);
+  backdrop[1] = new Scroller(900);
   top[0] = new Obstacle(1250, int(random(-100, -60)), true);
   top[1] = new Obstacle(1575, int(random(-100, -60)), true);
   top[2] = new Obstacle(1900, int(random(-100, -60)), true);
@@ -49,34 +49,34 @@ void setup() {
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
-  birds[0].score = 3;
+  //birds[0].score = 3;
 }
 
 void mousePressed() {
-  if (birds[0].health>=1 && screen=='p') {
+  if (birds[0].health>=1) {
     birds[0].up();
   }
 }
 
 void keyPressed() {
-  if (keyCode == 32 && screen=='p') {
+  if (keyCode == 32) {
     birds[0].up();
   }
 }
 
 void mouseReleased() {
-  if (buttons[0].overit && screen=='s') {
+  if (buttons[0].overit) {
     screen = 'b';
   }
-  if (buttons[2].overit && screen=='b') {
+  if (buttons[2].overit) {
     players = players-1;
-  } else if (buttons[3].overit && screen=='b') {
+  } else if (buttons[3].overit) {
     players = players+1;
-  } else if (buttons[4].overit && screen=='b') {
+  } else if (buttons[4].overit) {
     screen = 'p';
     player1up= true;
   }
-  if (buttons[5].overit && screen =='p') {
+  if (buttons[5].overit) {
     if (birds[0].score > 4) {
       screen = 'w';
     } else {
@@ -211,15 +211,15 @@ void drawPlay() { //Logan Funai
   for (int i = 0; i<coin.length; i++) {
     coin[i].display();
     coin[i].move();
-     for (int j = 0; j<birds.length; j++) {
-      if (coin[i].collected(birds[j])) {
-      }
-    }
+    // for (int j = 0; j<birds.length; j++) {
+    //  if (coin[i].collected(birds[j])) {
+    //  }
+    //}
+    coin[i].collected(birds[0]);
   }
    if (player1up) {
     birds[0].move();
     birds[0].display();
-    //birds[0].scoreUp(coin[0], birds[0].score);
     if (birds[0].isHit(bottom[0])==true || birds[0].isHit(bottom[1])==true || birds[0].isHit(bottom[2])==true || birds[0].isHit(top[0])==true || birds[0].isHit(top[1])==true || birds[0].isHit(top[2])==true) {
       player1up=false;
       if (players>=2) {
@@ -230,7 +230,6 @@ void drawPlay() { //Logan Funai
   if (player2up) {
     birds[1].move();
     birds[1].display();
-    //birds[1].scoreUp(coin[0], birds[1].score);
     if (birds[1].isHit(bottom[0])==true || birds[1].isHit(bottom[1])==true || birds[1].isHit(bottom[2])==true || birds[1].isHit(top[0])==true || birds[1].isHit(top[1])==true || birds[1].isHit(top[2])==true) {
       player1up=false;
       player2up=false;
@@ -242,7 +241,6 @@ void drawPlay() { //Logan Funai
  if (player3up) {
     birds[2].move();
     birds[2].display();
-    //birds[2].scoreUp(coin[0], birds[2].score);
     if (birds[2].isHit(bottom[0])==true || birds[2].isHit(bottom[1])==true || birds[2].isHit(bottom[2])==true || birds[2].isHit(top[0])==true || birds[2].isHit(top[1])==true || birds[2].isHit(top[2])==true) {
       player1up=false;
       player2up=false;
@@ -255,7 +253,6 @@ void drawPlay() { //Logan Funai
   if (player4up) {
     birds[3].move();
     birds[3].display();
-    //birds[3].scoreUp(coin[0], birds[3].score);
     if (birds[3].isHit(bottom[0])==true || birds[3].isHit(bottom[1])==true || birds[3].isHit(bottom[2])==true || birds[3].isHit(top[0])==true || birds[3].isHit(top[1])==true || birds[3].isHit(top[2])==true) {
       player1up=false;
       player2up=false;
