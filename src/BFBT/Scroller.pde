@@ -2,18 +2,27 @@
 class Scroller {
   // Member Variables
   float x, y, w, h;
-  PImage im;
+  int Background;
+  PImage Back1, Back2, Back3;
   // Constructor
-  Scroller(int x) {
+  Scroller(int x, int Background) {
     this.x = x;
     y = 100;
-    im = loadImage("BFBT-Background.png");
+    this.Background=Background;
+    Back1=loadImage("BFBT-Background-Day.png");
+    Back2=loadImage("BFBT-Background.png");
+    Back3=loadImage("BFBT-Background-Night.png");
   }
 
   // Member Method
   void display() {
-    // replace rect with img
-    image(im, x, 250);
+    if (Background==1) {
+      image(Back1, x, 250);
+    } else if (Background==2) {
+      image(Back2, x, 250);
+    } else if (Background ==3) {
+      image(Back3, x, 250);
+    }
   }
   void move() {
     if (x>-450) {
