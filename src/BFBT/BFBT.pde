@@ -54,7 +54,7 @@ void setup() {
 void mousePressed() {
   if (player1up==true && screen=='p') {
     birds[0].up();
-  } 
+  }
   if (player2up==true && screen=='p') {
     birds[1].up();
   }
@@ -170,12 +170,14 @@ void drawPlay() { //Logan Funai
       }
     }
   }
-  birds[0].isHit(top[0]);
-  birds[0].isHit(top[1]);
-  birds[0].isHit(top[2]);
-  birds[0].isHit(bottom[0]);
-  birds[0].isHit(bottom[1]);
-  birds[0].isHit(bottom[2]);
+  if (finish[0].x >= 500) {
+    birds[0].isHit(top[0]);
+    birds[0].isHit(top[1]);
+    birds[0].isHit(top[2]);
+    birds[0].isHit(bottom[0]);
+    birds[0].isHit(bottom[1]);
+    birds[0].isHit(bottom[2]);
+  }
   background(128);
   backdrop[0].display();
   backdrop[1].display();
@@ -203,120 +205,122 @@ void drawPlay() { //Logan Funai
   println(ObsDist1);
   println(ObsDist2);
   println(ObsDist3);
-  top[0].display();
-  top[1].display();
-  top[2].display();
-  bottom[0].display();
-  bottom[1].display();
-  bottom[2].display();
-  top[0].move();
-  top[1].move();
-  top[2].move();
-  bottom[0].move();
-  bottom[1].move();
-  bottom[2].move();
-  backdrop[0].move();
-  backdrop[1].move();
-  finish[0].move();
-  finish[0].display();
-  for (int i = 0; i<coin.length; i++) {
-    coin[i].display();
-    coin[i].move();
-     for (int j = 0; j<birds.length; j++) {
-      if (coin[i].collected(birds[j])) {
+  if (finish[0].x >= 500) {
+    top[0].display();
+    top[1].display();
+    top[2].display();
+    bottom[0].display();
+    bottom[1].display();
+    bottom[2].display();
+    top[0].move();
+    top[1].move();
+    top[2].move();
+    bottom[0].move();
+    bottom[1].move();
+    bottom[2].move();
+  }      
+    backdrop[0].move();
+    backdrop[1].move();
+    finish[0].move();
+    finish[0].display();
+    for (int i = 0; i<coin.length; i++) {
+      coin[i].display();
+      coin[i].move();
+      for (int j = 0; j<birds.length; j++) {
+        if (coin[i].collected(birds[j])) {
+        }
       }
     }
-  }
-   if (player1up) {
-    birds[0].move();
-    birds[0].display();
-    //birds[0].scoreUp(coin[0], birds[0].score);
-    if (birds[0].isHit(bottom[0])==true || birds[0].isHit(bottom[1])==true || birds[0].isHit(bottom[2])==true || birds[0].isHit(top[0])==true || birds[0].isHit(top[1])==true || birds[0].isHit(top[2])==true) {
-      player1up=false;
-      //if (players>=2) {
+    if (player1up) {
+      birds[0].move();
+      birds[0].display();
+      //birds[0].scoreUp(coin[0], birds[0].score);
+      if (birds[0].isHit(bottom[0])==true || birds[0].isHit(bottom[1])==true || birds[0].isHit(bottom[2])==true || birds[0].isHit(top[0])==true || birds[0].isHit(top[1])==true || birds[0].isHit(top[2])==true) {
+        player1up=false;
+        //if (players>=2) {
         //player2up=true;
       }
     }
-  //}
- // if (player2up) {
- //   birds[1].move();
- //   birds[1].display();
- //   //birds[1].scoreUp(coin[0], birds[1].score);
- //   if (birds[1].isHit(bottom[0])==true || birds[1].isHit(bottom[1])==true || birds[1].isHit(bottom[2])==true || birds[1].isHit(top[0])==true || birds[1].isHit(top[1])==true || birds[1].isHit(top[2])==true) {
- //     player1up=false;
- //     player2up=false;
- //     if (players>=3) {
- //       player3up=true;
- //     }
- //   }
- // }
- //if (player3up) {
- //   birds[2].move();
- //   birds[2].display();
- //   //birds[2].scoreUp(coin[0], birds[2].score);
- //   if (birds[2].isHit(bottom[0])==true || birds[2].isHit(bottom[1])==true || birds[2].isHit(bottom[2])==true || birds[2].isHit(top[0])==true || birds[2].isHit(top[1])==true || birds[2].isHit(top[2])==true) {
- //     player1up=false;
- //     player2up=false;
- //     player3up=false;
- //     if (players==4) {
- //       player4up=true;
- //     }
- //   }
- // }
- // if (player4up) {
- //   birds[3].move();
- //   birds[3].display();
- //   //birds[3].scoreUp(coin[0], birds[3].score);
- //   if (birds[3].isHit(bottom[0])==true || birds[3].isHit(bottom[1])==true || birds[3].isHit(bottom[2])==true || birds[3].isHit(top[0])==true || birds[3].isHit(top[1])==true || birds[3].isHit(top[2])==true) {
- //     player1up=false;
- //     player2up=false;
- //     player3up=false;
- //     player4up=false;
- //   }
- // }
-  fill(40, 200, 0);
-  strokeWeight(0);
-  rect(0, 490, 5000, 20);
-  strokeWeight(1);
-  drawScorePanel();
-if (player1up==false && player2up==false && player3up==false && player4up==false) {
-    screen='g';
-  }
-}
-
-void drawScorePanel() { //Logan Funai
-  text("Score: " + birds[0].score, 75, 45);
-  text("Health: " + birds[0].health, 800, 45);
-}
-
-void drawGameOver() { //Logan Funai
-  background(128);
-  rect(250, 450, 2000, 999);
-  fill(255);
-  if (players == 1) {
-    text("Game Over. Final score: " + birds[0].score, 450, 90);
-  }
-  if (players == 2) {
-    if (birds[0].score > birds[1].score) {
-      text("Player 1 wins!!!", 250, 450);
-    } else {
-      text("Player 2 wins!!!", 250, 450);
+    //}
+    // if (player2up) {
+    //   birds[1].move();
+    //   birds[1].display();
+    //   //birds[1].scoreUp(coin[0], birds[1].score);
+    //   if (birds[1].isHit(bottom[0])==true || birds[1].isHit(bottom[1])==true || birds[1].isHit(bottom[2])==true || birds[1].isHit(top[0])==true || birds[1].isHit(top[1])==true || birds[1].isHit(top[2])==true) {
+    //     player1up=false;
+    //     player2up=false;
+    //     if (players>=3) {
+    //       player3up=true;
+    //     }
+    //   }
+    // }
+    //if (player3up) {
+    //   birds[2].move();
+    //   birds[2].display();
+    //   //birds[2].scoreUp(coin[0], birds[2].score);
+    //   if (birds[2].isHit(bottom[0])==true || birds[2].isHit(bottom[1])==true || birds[2].isHit(bottom[2])==true || birds[2].isHit(top[0])==true || birds[2].isHit(top[1])==true || birds[2].isHit(top[2])==true) {
+    //     player1up=false;
+    //     player2up=false;
+    //     player3up=false;
+    //     if (players==4) {
+    //       player4up=true;
+    //     }
+    //   }
+    // }
+    // if (player4up) {
+    //   birds[3].move();
+    //   birds[3].display();
+    //   //birds[3].scoreUp(coin[0], birds[3].score);
+    //   if (birds[3].isHit(bottom[0])==true || birds[3].isHit(bottom[1])==true || birds[3].isHit(bottom[2])==true || birds[3].isHit(top[0])==true || birds[3].isHit(top[1])==true || birds[3].isHit(top[2])==true) {
+    //     player1up=false;
+    //     player2up=false;
+    //     player3up=false;
+    //     player4up=false;
+    //   }
+    // }
+    fill(40, 200, 0);
+    strokeWeight(0);
+    rect(0, 490, 5000, 20);
+    strokeWeight(1);
+    drawScorePanel();
+    if (player1up==false && player2up==false && player3up==false && player4up==false) {
+      screen='g';
     }
   }
-}
 
-void drawWin() { //Logan Funai
-  rect(450, 250, 1000, 1000);
-  strokeWeight(5);
-  fill(255);
-  text("You win! Final score: " + birds[0].score, 430, 250);
-  fill(0);
-  image(imd, 250, 450);
-}
+  void drawScorePanel() { //Logan Funai
+    text("Score: " + birds[0].score, 75, 45);
+    text("Health: " + birds[0].health, 800, 45);
+  }
 
-int deltaTime() {
+  void drawGameOver() { //Logan Funai
+    background(128);
+    rect(250, 450, 2000, 999);
+    fill(255);
+    if (players == 1) {
+      text("Game Over. Final score: " + birds[0].score, 450, 90);
+    }
+    if (players == 2) {
+      if (birds[0].score > birds[1].score) {
+        text("Player 1 wins!!!", 250, 450);
+      } else {
+        text("Player 2 wins!!!", 250, 450);
+      }
+    }
+  }
 
-  int delta = millis() - lastFrame;
-  lastFrame = millis();
-  return delta;
-}
+  void drawWin() { //Logan Funai
+    rect(450, 250, 1000, 1000);
+    strokeWeight(5);
+    fill(255);
+    text("You win! Final score: " + birds[0].score, 430, 250);
+    fill(0);
+    image(imd, 250, 450);
+  }
+
+  int deltaTime() {
+
+    int delta = millis() - lastFrame;
+    lastFrame = millis();
+    return delta;
+  }
