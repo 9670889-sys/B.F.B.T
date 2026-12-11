@@ -8,13 +8,16 @@ Obstacle[] bottom = new Obstacle[3];
 Flag[] finish = new Flag[1];
 
 Boolean strt, selection, player1up, player2up, player3up, player4up;
-int players, lastFrame, level;
+int players, lastFrame, level, ob1, ob2, ob3;
 float ObsDist1, ObsDist2, ObsDist3;
 char screen = 's';
 PImage imd;
 
 void setup() {
   noSmooth();
+  ob1 = 1;
+  ob2 = 1;
+  ob3 = 1;
   imageMode(CENTER);
   imd=loadImage("YAY.gif");
   level = 0;
@@ -31,12 +34,12 @@ void setup() {
   birds[3] = new Player(400, 100, 50, 50, 4);
   backdrop[0] = new Scroller(0, 1);
   backdrop[1] = new Scroller(900, 1);
-  top[0] = new Obstacle(1250, int(random(-250, -100)), true);
-  top[1] = new Obstacle(1575, int(random(-250, -100)), true);
-  top[2] = new Obstacle(1900, int(random(-250, -100)), true);
-  bottom[0] = new Obstacle(1250, int(random(400, 530)), false);
-  bottom[1] = new Obstacle(1575, int(random(400, 530)), false);
-  bottom[2] = new Obstacle(1900, int(random(4000, 530)), false);
+  top[0] = new Obstacle(1250, int(-200), true);
+  top[1] = new Obstacle(1575, int(-100), true);
+  top[2] = new Obstacle(1900, int(-175), true);
+  bottom[0] = new Obstacle(1250, int(400), false);
+  bottom[1] = new Obstacle(1575, int(530), false);
+  bottom[2] = new Obstacle(1900, int(465), false);
   coin[0] = new Item(412);
   coin[1] = new Item(737);
   coin[2] = new Item(1062);
@@ -97,7 +100,6 @@ void mouseReleased() {
 }
 
 void draw() {
-  println(birds[0].health);
   fill(0);
   rectMode(CENTER);
   textAlign(CENTER);
@@ -200,21 +202,24 @@ void drawPlay() { //Logan Funai
     top[2].y-=5;
     bottom[2].y+=5;
   }
-  println(ObsDist1);
-  println(ObsDist2);
-  println(ObsDist3);
+  //println(ObsDist1);
+  //println(ObsDist2);
+  //println(ObsDist3);
   top[0].display();
   top[1].display();
   top[2].display();
   bottom[0].display();
   bottom[1].display();
   bottom[2].display();
-  top[0].move();
-  top[1].move();
-  top[2].move();
-  bottom[0].move();
-  bottom[1].move();
-  bottom[2].move();
+  ob1 = int(random(1,4));
+  ob3 = int(random(1,4));
+  ob2 = int(random(1,4));
+  top[0].move(ob1);
+  top[1].move(ob2);
+  top[2].move(ob3);
+  bottom[0].move(ob1);
+  bottom[1].move(ob2);
+  bottom[2].move(ob3);
   backdrop[0].move();
   backdrop[1].move();
   finish[0].move();
