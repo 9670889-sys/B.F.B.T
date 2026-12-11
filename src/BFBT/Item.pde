@@ -1,4 +1,4 @@
-// Xander Warner + Logan Funai
+// Xander Warner
 class Item {
   // Member Variables
   float x, y, w, h;
