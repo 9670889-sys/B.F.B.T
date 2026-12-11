@@ -10,11 +10,12 @@ Flag[] finish = new Flag[1];
 Boolean strt, selection, player1up, player2up, player3up, player4up;
 int players, lastFrame, level, ob1, ob2, ob3;
 float ObsDist1, ObsDist2, ObsDist3;
-char screen = 's';
+char screen = 's', skin;
 PImage imd;
 
 void setup() {
   noSmooth();
+  players = 1;
   ob1 = 1;
   ob2 = 1;
   ob3 = 1;
@@ -44,10 +45,10 @@ void setup() {
   coin[1] = new Item(737);
   coin[2] = new Item(1062);
   buttons[0] = new Button(450, 350, 300);
-  buttons[1] = new Button(450, 240, 150);
-  buttons[2] = new Button(250, 240, 0);
-  buttons[3] = new Button(650, 240, 0);
-  buttons[4] = new Button(450, 400, 300);
+  buttons[1] = new Button(600, 400, 0);
+  buttons[2] = new Button(300, 240, 0);
+  buttons[3] = new Button(600, 240, 0);
+  buttons[4] = new Button(300, 400, 0);
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
@@ -86,16 +87,25 @@ void keyPressed() {
 
 void mouseReleased() {
   if (buttons[0].overit && screen=='s') {
-    screen = 'p';
+    screen = 'b';
     player1up = true;
   }
-  if (buttons[2].overit && screen=='b') {
-    players = players-1;
-  } else if (buttons[3].overit && screen=='b') {
-    players = players+1;
-  } else if (buttons[4].overit && screen=='b') {
+  if (buttons[1].overit && screen=='b') { //green
     screen = 'p';
+    skin = 'g';
+    player1up=true;
+  } else if (buttons[3].overit && screen=='b') { // purp
+    screen = 'p';
+        skin = 'p';
+    player1up=true;
+  } else if (buttons[4].overit && screen=='b') { // bart
+    screen = 'p';
+        skin = 'b';
     player1up= true;
+  }  else if (buttons[2].overit && screen=='b') { // red
+    screen = 'p';
+        skin = 'r';
+    player1up=true;
   }
 }
 
@@ -139,25 +149,25 @@ void drawStart() { //Logan Funai
   textSize(110);
   text("BRAWL TOGETHER", 450, 200);
   strokeWeight(1);
-  buttons[0].display(true, "Start");
-  buttons[0].pressCheck();
+  buttons[0].display(true, "Start", false);
+  buttons[0].pressCheck(false);
 }
 
 void drawSelect() { //Logan Funai
   background(225, 120, 30);
-  textSize(110);
-  text("PLAYERS", 450, 100);
-  if (players<1) {
-    players = players+1;
-  } else if (players>4) {
-    players = players-1;
-  }
-  buttons[1].display(false, str(players));
-  buttons[2].display(true, "-");
-  buttons[3].display(true, "+");
-  buttons[4].display(true, "Start");
+  textSize(70);
+  text("CHOOSE YOUR PLAYER", 450, 100);
+  //if (players<1) {
+  //  players = players+1;
+  //} else if (players>4) {
+  //  players = players-1;
+  //}
+  buttons[1].display(true, "G", true);
+  buttons[2].display(true, "B", true);
+  buttons[3].display(true, "P", true);
+  buttons[4].display(true, "?", true);
   for (int i = 1; i<buttons.length; i++) {
-    buttons[i].pressCheck();
+    buttons[i].pressCheck(true);
   }
 }
 
@@ -234,7 +244,7 @@ void drawPlay() { //Logan Funai
   }
    if (player1up) {
     birds[0].move();
-    birds[0].display();
+    birds[0].display(skin);
     //birds[0].scoreUp(coin[0], birds[0].score);
     if (birds[0].isHit(bottom[0])==true || birds[0].isHit(bottom[1])==true || birds[0].isHit(bottom[2])==true || birds[0].isHit(top[0])==true || birds[0].isHit(top[1])==true || birds[0].isHit(top[2])==true) {
       player1up=false;
