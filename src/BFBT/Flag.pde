@@ -16,8 +16,8 @@ class Flag {
 
   // Member Methods
   void display() {
-    println(x);
-    image(im, x, y, w, h);
+    image(im, x+120, y, w, h);
+    rect(x,y,20,20);
   }
 
   void move() {
