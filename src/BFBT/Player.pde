@@ -29,13 +29,29 @@ class Player {
   }
 
   // Member Method
-  void display() {
+  void display(char skin) {
     strokeWeight(0);
     if (pnum == 1) {
       if (flapTime > 0) {
-        image(b1f, x, y, w, h);
-      } else {
-        image(b1, x, y, w, h);
+        if (skin == 'g') {
+          image(b1f, x, y, w, h);
+        } else if (skin =='r') {
+          image(b2f, x, y, w, h);
+        } else if (skin == 'p') {
+          image(b3f, x, y, w, h);
+        } else if (skin =='b') {
+          image(b4f, x, y, w, h);
+        }
+      } else {  
+         if (skin == 'g') {
+          image(b1, x, y, w, h);
+        } else if (skin =='r') {
+          image(b2, x, y, w, h);
+        } else if (skin == 'p') {
+          image(b3, x, y, w, h);
+        } else if (skin =='b') {
+          image(b4f, x, y, w, h);
+        }
       }
     } else if (pnum == 2) {
       if (flapTime > 0) {
@@ -82,7 +98,6 @@ class Player {
     if (screen=='p' && health == 1) {
       yvel = -3;
       flapTime = 10;
-      println(flapTime);
     }
   }
 
