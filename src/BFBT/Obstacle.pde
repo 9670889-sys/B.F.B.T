@@ -26,10 +26,10 @@ class Obstacle {
     x=x-3-(level*.5);
     if (x<=-130 && top==true) {
       x=900;
-        y=int(random(-140, -20));//. MINIMUM 580 distance // 40 // 54
+        y=int(random(-140, -40));//. MINIMUM 580 distance // 40 // 54
     } else if (x<=-130 && top==false) {
       x=900;
-      y=int(random(520, 610));
+      y=int(random(540, 610));
     }
   }
 }
