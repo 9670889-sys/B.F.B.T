@@ -4,13 +4,12 @@ class Obstacle {
   float x, y, w, h;
   boolean top;
   PImage im;
-  int rotation;
+  int rand;
 
   //constructor
   Obstacle(int x, int y, boolean top) {
     this.x=x;
     this.y=y;
-    rotation = 1;
     w = 200;
     h = 300;
     this.top=top;
@@ -22,14 +21,31 @@ class Obstacle {
     image(im, x, y);
     rect(x, y, 60, 490);
   }
-  void move() {
+  void move(int rand) {
     x=x-3-(level*.5);
     if (x<=-130 && top==true) {
       x=900;
-        y=int(random(-140, -40));//. MINIMUM 580 distance // 40 // 54
+      println(rand);
+      if (rand == 1) {
+        y=int(random(0, 40));//. MINIMUM 580 distance // 40 // 54
+      }
+            if (rand == 2) {
+        y=int(random(-120, -80));//. MINIMUM 580 distance // 40 // 54
+      }
+            if (rand == 3) {
+        y=int(random(-280, -240));//. MINIMUM 580 distance // 40 // 54
+      }
     } else if (x<=-130 && top==false) {
       x=900;
-      y=int(random(540, 610));
+      if (rand == 1) {
+      y=int(random(630, 670));
+      }
+      if (rand == 2) {
+      y=int(random(510, 550));
+      }
+      if (rand == 3) {
+      y=int(random(350, 390));
+      }
     }
   }
 }
