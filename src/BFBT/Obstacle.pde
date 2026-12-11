@@ -17,6 +17,7 @@ class Obstacle {
   void display() {
   fill (200, 30, 170);
   image(im, x ,y);
+  rect(x,y,60,490);
   }
   void move() {
     x=x-3-(level*.5);
