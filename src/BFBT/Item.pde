@@ -1,4 +1,4 @@
-// Xander Warner
+// Xander Warner + Logan Funai
 class Item {
   // Member Variables
   float x, y, w, h;
@@ -33,16 +33,12 @@ class Item {
   }
 
   boolean collected(Player p) {
-    if (dist(x, y, p.x, p.y) < 23) {
-      if (!hit) {
-        println("YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY");
-        p.score += 1;
-        hit=true;
-        y = random(50, 250);
-        return true;
-      } else {
-        return false;
-      }
+    if (dist(x, y, p.x, p.y) < 23 && !hit) {
+      println("YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY");
+      p.score += 1;
+      hit=true;
+      y = random(50, 250);
+      return true;
     } else {
       return false;
     }
