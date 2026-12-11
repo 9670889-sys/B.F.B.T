@@ -87,7 +87,7 @@ class Player {
   }
 
   boolean isHit(Obstacle o) {
-    if ((abs(x - o.x) <= 37 && abs(y - o.y) <= 150) || y >= 475) {
+    if ((abs(x - o.x) <= 37 && abs(y - o.y) <= 245) || y >= 475) {
       health = 0;
       yvel = 0;
       return true;
