@@ -7,7 +7,7 @@ class Flag {
 
   // Constructor
   Flag() {
-    x = 4500;
+    x = 7500;
     y = 350;
     w = 600;
     h = 600;
@@ -16,11 +16,17 @@ class Flag {
 
   // Member Methods
   void display() {
-    image(im, x+120, y, w, h);
-    rect(x,y,20,20);
+    image(im, x+250, y, w, h);
   }
 
   void move() {
     x = x - 3 - (level*.5);
+    levelEnd = (x<1200);
+    if (x<=-200) {
+      level=level+1;
+      x=4500;
+      birds[0].score = birds[0].score + (3*level); 
+      levelEnd = false;
+    }
   }
 }
