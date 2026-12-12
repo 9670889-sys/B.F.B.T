@@ -19,7 +19,6 @@ class Obstacle {
   void display() {
     fill (200, 30, 170);
     image(im, x, y);
-    rect(x, y, 60, 490);
   }
   void move(int rand) {
     x=x-3-(level*.5);
