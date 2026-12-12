@@ -1,3 +1,4 @@
+
 // Max Oyewole
 
 class Player {
@@ -16,7 +17,7 @@ class Player {
     this.y = y;
     yvel = .5;
     grav = 5;
-    health = 1;
+    health = 3;
     score = 0;
     flapTime = 0;
     b1 = loadImage("BrawlerBird1.gif");
@@ -32,44 +33,44 @@ class Player {
   void display(char skin) {
     strokeWeight(0);
     if (pnum == 1) {
-      if (flapTime > 0) {
+      if (flapTime >0) {
         if (skin == 'g') {
-          image(b1f, x, y+4, w, h);
+          image(b1f, x, y, w, h);
         } else if (skin =='r') {
-          image(b2f, x, y+4, w, h);
+          image(b2f, x, y, w, h);
         } else if (skin == 'p') {
-          image(b3f, x, y+4, w, h);
+          image(b3f, x, y, w, h);
         } else if (skin =='b') {
-          image(b4f, x, y+4, w, h);
+          image(b4f, x, y, w, h);
         }
-      } else {  
-         if (skin == 'g') {
-          image(b1, x, y+4, w, h);
+      } else {
+        if (skin == 'g') {
+          image(b1, x, y, w, h);
         } else if (skin =='r') {
-          image(b2, x, y+4, w, h);
+          image(b2, x, y, w, h);
         } else if (skin == 'p') {
-          image(b3, x, y+4, w, h);
+          image(b3, x, y, w, h);
         } else if (skin =='b') {
-          image(b4f, x, y+4, w, h);
+          image(b4f, x, y, w, h);
         }
       }
     } else if (pnum == 2) {
       if (flapTime > 0) {
-        image(b2f, x, y+4, w, h);
+        image(b2f, x, y, w, h);
       } else {
-        image(b2, x, y+4, w, h);
+        image(b2, x, y, w, h);
       }
     } else if (pnum == 3) {
       if (flapTime > 0) {
-        image(b3f, x, y+4, w, h);
+        image(b3f, x, y, w, h);
       } else {
-        image(b3, x, y+4, w, h);
+        image(b3, x, y, w, h);
       }
     } else if (pnum == 4) {
       if (flapTime > 0) {
-        image(b4f, x, y+4, w, h);
+        image(b4f, x, y, w, h);
       } else {
-        image(b4f, x, y+4, w, h);
+        image(b4f, x, y, w, h);
       }
     }
     if (flapTime > 0) {
@@ -79,6 +80,7 @@ class Player {
 
   void move() {
 
+    grav=5+(level*.5);
     float deltaTime = ((float)deltaTime())/1000.0;
 
     //change velocity and position and cap speed
@@ -95,23 +97,24 @@ class Player {
   }
 
   void up() {
-    if (screen=='p' && health == 1) {
-      yvel = -3;
+    if (screen=='p' && health > 0) {
+      yvel = -3-(level*.4);
       flapTime = 10;
     }
   }
 
   boolean isHit(Obstacle o) {
-    if ((abs(x - o.x) <= 37 && abs(y - o.y) <= 250) || y >= 475) {
-      health = 0;
+    if (boing) {
+      return false;
+    }
+    if ((abs(x - o.x) <= 37 && abs(y - o.y) <= 245) || y >= 475) {
+      health = health -1;
+      lostH = lostH +1;
       yvel = 0;
+      boing = true;
       return true;
     } else {
       return false;
     }
-  }
-  
-  boolean levelPass(Flag f) {
-    return x == f.x;
   }
 }
