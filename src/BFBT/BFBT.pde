@@ -42,9 +42,9 @@ void setup() {
   bottom[0] = new Obstacle(1250, int(400), false);
   bottom[1] = new Obstacle(1575, int(530), false);
   bottom[2] = new Obstacle(1900, int(465), false);
-  coin[0] = new Item(412);
-  coin[1] = new Item(737);
-  coin[2] = new Item(1062);
+  coin[0] = new Item(712);
+  coin[1] = new Item(1037);
+  coin[2] = new Item(1362);
   buttons[0] = new Button(450, 350, 300);
   buttons[1] = new Button(600, 400, 0);
   buttons[2] = new Button(300, 240, 0);
@@ -188,6 +188,7 @@ void drawPlay() { //Logan Funai
   birds[0].isHit(bottom[0]);
   birds[0].isHit(bottom[1]);
   birds[0].isHit(bottom[2]);
+  birds[0].levelPass(finish[0]); //use this for detecting hitting the flag
   background(128);
   backdrop[0].display();
   backdrop[1].display();
