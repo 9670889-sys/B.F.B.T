@@ -34,42 +34,42 @@ class Player {
     if (pnum == 1) {
       if (flapTime > 0) {
         if (skin == 'g') {
-          image(b1f, x, y, w, h);
+          image(b1f, x, y+4, w, h);
         } else if (skin =='r') {
-          image(b2f, x, y, w, h);
+          image(b2f, x, y+4, w, h);
         } else if (skin == 'p') {
-          image(b3f, x, y, w, h);
+          image(b3f, x, y+4, w, h);
         } else if (skin =='b') {
-          image(b4f, x, y, w, h);
+          image(b4f, x, y+4, w, h);
         }
       } else {  
          if (skin == 'g') {
-          image(b1, x, y, w, h);
+          image(b1, x, y+4, w, h);
         } else if (skin =='r') {
-          image(b2, x, y, w, h);
+          image(b2, x, y+4, w, h);
         } else if (skin == 'p') {
-          image(b3, x, y, w, h);
+          image(b3, x, y+4, w, h);
         } else if (skin =='b') {
-          image(b4f, x, y, w, h);
+          image(b4f, x, y+4, w, h);
         }
       }
     } else if (pnum == 2) {
       if (flapTime > 0) {
-        image(b2f, x, y, w, h);
+        image(b2f, x, y+4, w, h);
       } else {
-        image(b2, x, y, w, h);
+        image(b2, x, y+4, w, h);
       }
     } else if (pnum == 3) {
       if (flapTime > 0) {
-        image(b3f, x, y, w, h);
+        image(b3f, x, y+4, w, h);
       } else {
-        image(b3, x, y, w, h);
+        image(b3, x, y+4, w, h);
       }
     } else if (pnum == 4) {
       if (flapTime > 0) {
-        image(b4f, x, y, w, h);
+        image(b4f, x, y+4, w, h);
       } else {
-        image(b4f, x, y, w, h);
+        image(b4f, x, y+4, w, h);
       }
     }
     if (flapTime > 0) {
@@ -102,12 +102,16 @@ class Player {
   }
 
   boolean isHit(Obstacle o) {
-    if ((abs(x - o.x) <= 37 && abs(y - o.y) <= 245) || y >= 475) {
+    if ((abs(x - o.x) <= 37 && abs(y - o.y) <= 250) || y >= 475) {
       health = 0;
       yvel = 0;
       return true;
     } else {
       return false;
     }
+  }
+  
+  boolean levelPass(Flag f) {
+    return x == f.x;
   }
 }
