@@ -331,7 +331,7 @@ void drawPlay() { //Logan Funai
   drawScorePanel();
   if (boing) {
     if (!(birds[0].health==0)) {
-      fill(255);
+      fill(90,90,250);
       rect(500, 40, 400, 70);
       fill(0);
       text("Invincibility left: " + (int(100-boing2))/10, 500, 40);
@@ -340,7 +340,7 @@ void drawPlay() { //Logan Funai
 }
 
 void drawScorePanel() { //Logan Funai
-  fill(255);
+  fill(30,30,220);
   strokeWeight(0);
   rect(75, 45, 250, 120);
   strokeWeight(2);
