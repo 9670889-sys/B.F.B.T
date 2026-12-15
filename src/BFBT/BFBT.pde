@@ -7,7 +7,7 @@ Obstacle[] top = new Obstacle[3];
 Obstacle[] bottom = new Obstacle[3];
 Flag[] finish = new Flag[1];
 
-Boolean strt, selection, player1up, player2up, player3up, player4up, boing, levelEnd;
+Boolean strt, selection, player1up, player2up, player3up, player4up, boing, levelEnd, pause;
 int players, lastFrame, level, ob1, ob2, ob3, coinsC, lostH;
 float ObsDist1, ObsDist2, ObsDist3, opacity, boing2;
 char screen = 's', skin;
@@ -62,6 +62,7 @@ void setup() {
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
+  pause=false;
 }
 
 void mousePressed() {
@@ -91,6 +92,14 @@ void keyPressed() {
   }
   if (keyCode == 32 && screen=='p' && player4up==true) {
     birds[3].up();
+  }
+  if (key=='q' || key =='Q' && screen == 'p' && pause==false) {
+    noLoop();
+    pause=true;
+  }
+  if (key==' ' && screen == 'p' && pause==true) {
+    loop();
+    pause=false;
   }
 }
 
