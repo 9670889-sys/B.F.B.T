@@ -117,10 +117,8 @@ void mouseReleased() {
     skin = 'r';
     player1up=true;
   }
-  else if (buttons[2].overit) { // red
-    screen = 'p';
-    skin = 'r';
-    player1up=true;
+  else if (buttons[5].overit) {
+    restart();
   }
 }
 
@@ -469,6 +467,39 @@ void drawFade() {
   }
 }
 
+void restart() {
+  level = 0;
+  player1up = false;
+  player2up = false;
+  player3up = false;
+  player4up = false;
+  lastFrame = 0;
+  finish[0] = new Flag();
+  birds[0] = new Player(400, 100, 50, 50, 1);
+  birds[1] = new Player(400, 100, 50, 50, 2);
+  birds[2] = new Player(400, 100, 50, 50, 3);
+  birds[3] = new Player(400, 100, 50, 50, 4);
+  backdrop[0] = new Scroller(0, 1);
+  backdrop[1] = new Scroller(900, 1);
+  top[0] = new Obstacle(1250, int(random(-250, -100)), true);
+  top[1] = new Obstacle(1575, int(random(-250, -100)), true);
+  top[2] = new Obstacle(1900, int(random(-250, -100)), true);
+  bottom[0] = new Obstacle(1250, int(random(400, 530)), false);
+  bottom[1] = new Obstacle(1575, int(random(400, 530)), false);
+  bottom[2] = new Obstacle(1900, int(random(4000, 530)), false);
+  coin[0] = new Item(412);
+  coin[1] = new Item(737);
+  coin[2] = new Item(1062);
+  buttons[0] = new Button(450, 350, 300);
+  buttons[1] = new Button(450, 240, 150);
+  buttons[2] = new Button(250, 240, 0);
+  buttons[3] = new Button(650, 240, 0);
+  buttons[4] = new Button(450, 400, 300);
+  ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
+  ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
+  ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
+  birds[0].score = 0;
+}
 
 int deltaTime() {
 
