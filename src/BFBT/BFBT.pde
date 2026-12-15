@@ -468,6 +468,7 @@ void drawFade() {
 }
 
 void restart() {
+  screen = 's';
   level = 0;
   player1up = false;
   player2up = false;
