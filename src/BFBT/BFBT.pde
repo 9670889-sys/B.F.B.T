@@ -1,5 +1,5 @@
 //Logan Funai| Birds of a Feather, Brawl Together | 10/27/2026 | Computer Programing 1
-Button[] buttons = new Button[5];
+Button[] buttons = new Button[6];
 Player[] birds = new Player[4];
 Scroller[] backdrop = new Scroller[3];
 Item[] coin = new Item[3];
@@ -55,6 +55,7 @@ void setup() {
   coin[1] = new Item(737);
   coin[2] = new Item(1062);
   buttons[0] = new Button(450, 350, 300);
+  buttons[5] = new Button(450, 350, 0);
   buttons[1] = new Button(600, 400, 0);
   buttons[2] = new Button(300, 240, 0);
   buttons[3] = new Button(600, 240, 0);
@@ -112,6 +113,11 @@ void mouseReleased() {
     skin = 'b';
     player1up= true;
   } else if (buttons[2].overit && screen=='b') { // red
+    screen = 'p';
+    skin = 'r';
+    player1up=true;
+  }
+  else if (buttons[2].overit) { // red
     screen = 'p';
     skin = 'r';
     player1up=true;
@@ -223,17 +229,17 @@ void drawPlay() { //Logan Funai
   ObsDist1=dist(top[0].x, top[0].y+300, bottom[0].x, bottom[0].y);
   ObsDist2=dist(top[1].x, top[1].y+300, bottom[1].x, bottom[1].y);
   ObsDist3=dist(top[2].x, top[2].y+300, bottom[2].x, bottom[2].y);
- if (ObsDist1>=350) {
-    top[0].y+=5;
-    bottom[0].y-=5;
+  if (ObsDist1<=60) {
+    top[0].y-=5;
+    bottom[0].y+=5;
   }
-  if (ObsDist2>=350) {
-    top[1].y+=5;
-    bottom[1].y-=5;
+  if (ObsDist2<=60) {
+    top[1].y-=5;
+    bottom[1].y+=5;
   }
-  if (ObsDist3>=350) {
-    top[2].y+=5;
-    bottom[2].y-=5;
+  if (ObsDist3<=60) {
+    top[2].y-=5;
+    bottom[2].y+=5;
   }
   //println(ObsDist1);
   //println(ObsDist2);
@@ -331,7 +337,7 @@ void drawPlay() { //Logan Funai
   drawScorePanel();
   if (boing) {
     if (!(birds[0].health==0)) {
-      fill(90,90,250);
+      fill(90, 90, 250);
       rect(500, 40, 400, 70);
       fill(0);
       text("Invincibility left: " + (int(100-boing2))/10, 500, 40);
@@ -340,7 +346,7 @@ void drawPlay() { //Logan Funai
 }
 
 void drawScorePanel() { //Logan Funai
-  fill(30,30,220);
+  fill(30, 30, 220);
   strokeWeight(0);
   rect(75, 45, 250, 120);
   strokeWeight(2);
@@ -389,7 +395,7 @@ void drawGameOver() { //Logan Funai
     textSize(110);
     text("GAME OVER", 450, 80);
     textSize(170);
-    text("F", 620,300);
+    text("F", 620, 300);
   }
   if (players == 2) {
     if (birds[0].score > birds[1].score) {
@@ -417,33 +423,34 @@ void drawWin() { //Logan Funai
     textSize(110);
     text("VICTORY", 450, 80);
     textSize(170);
-    
-    if(birds[0].score>=125){
-      text("S", 620,300);
-    } else if(birds[0].score>=120){
-      text("A+", 620,300);
-    } else if(birds[0].score>=110){
-      text("A", 620,300);
-    } else if(birds[0].score>=100){
-      text("A-", 620,300);
-    } else if(birds[0].score>=90){
-      text("B+", 620,300);
-    } else if(birds[0].score>=80){
-      text("B", 620,300);
-    } else if(birds[0].score>=70){
-      text("B-", 620,300);
-    } else if(birds[0].score>=60){
-      text("C+", 620,300);
-    } else if(birds[0].score>=50){
-      text("C", 620,300);
-    } else if(birds[0].score>=40){
-      text("C-", 620,300);
-    } else if(birds[0].score>=35){
-      text("D+", 620,300);
-    } else if(birds[0].score>=30){
-      text("D", 620,300);
-    } else if(birds[0].score>=25){
-      text("D-", 620,300);
+    buttons[5].display(true, "endGame", true);
+    buttons[5].pressCheck(true);
+    if (birds[0].score>=125) {
+      text("S", 620, 300);
+    } else if (birds[0].score>=120) {
+      text("A+", 620, 300);
+    } else if (birds[0].score>=110) {
+      text("A", 620, 300);
+    } else if (birds[0].score>=100) {
+      text("A-", 620, 300);
+    } else if (birds[0].score>=90) {
+      text("B+", 620, 300);
+    } else if (birds[0].score>=80) {
+      text("B", 620, 300);
+    } else if (birds[0].score>=70) {
+      text("B-", 620, 300);
+    } else if (birds[0].score>=60) {
+      text("C+", 620, 300);
+    } else if (birds[0].score>=50) {
+      text("C", 620, 300);
+    } else if (birds[0].score>=40) {
+      text("C-", 620, 300);
+    } else if (birds[0].score>=35) {
+      text("D+", 620, 300);
+    } else if (birds[0].score>=30) {
+      text("D", 620, 300);
+    } else if (birds[0].score>=25) {
+      text("D-", 620, 300);
     }
   }
 }
