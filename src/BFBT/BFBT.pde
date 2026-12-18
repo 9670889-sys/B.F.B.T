@@ -81,23 +81,31 @@ void mousePressed() {
 }
 
 void keyPressed() {
-  if (keyCode == 32 && screen=='p' && player1up==true) {
+  if ((keyCode == 32 || keyCode == 38) && screen=='p' && player1up==true) {
     birds[0].up();
+  } else if (keyCode == 40 && screen=='p' && player1up==true) {
+    birds[0].down();
   }
-  if (keyCode == 32 && screen=='p' && player2up==true) {
+  if ((keyCode == 32 || keyCode == 38) && screen=='p' && player2up==true) {
     birds[1].up();
+  } else if (keyCode == 40 && screen=='p' && player2up==true) {
+    birds[1].down();
   }
-  if (keyCode == 32 && screen=='p' && player3up==true) {
+  if ((keyCode == 32 || keyCode == 38) && screen=='p' && player3up==true) {
     birds[2].up();
+  } else if (keyCode == 40 && screen=='p' && player3up==true) {
+    birds[2].down();
   }
-  if (keyCode == 32 && screen=='p' && player4up==true) {
+  if ((keyCode == 32 || keyCode == 38) && screen=='p' && player4up==true) {
     birds[3].up();
+  } else if (keyCode == 40 && screen=='p' && player3up==true) {
+    birds[3].down();
   }
-  if (key=='q' || key=='Q' && screen == 'p' && pause==false){
+  if (key=='q' || key=='Q' && screen == 'p' && pause==false) {
     noLoop();
     pause=true;
   }
-  if (key==' ' && screen == 'p' && pause==true){
+  if (key==' ' && screen == 'p' && pause==true) {
     loop();
     pause=false;
   }
@@ -340,7 +348,7 @@ void drawPlay() { //Logan Funai
   drawScorePanel();
   if (boing) {
     if (!(birds[0].health==0)) {
-      fill(90,90,250);
+      fill(90, 90, 250);
       rect(500, 40, 400, 70);
       fill(0);
       text("Invincibility left: " + (int(100-boing2))/10, 500, 40);
@@ -349,7 +357,7 @@ void drawPlay() { //Logan Funai
 }
 
 void drawScorePanel() { //Logan Funai
-  fill(30,30,220);
+  fill(30, 30, 220);
   strokeWeight(0);
   rect(75, 45, 250, 120);
   strokeWeight(2);
@@ -398,7 +406,7 @@ void drawGameOver() { //Logan Funai
     textSize(110);
     text("GAME OVER", 450, 80);
     textSize(170);
-    text("F", 620,300);
+    text("F", 620, 300);
   }
   if (players == 2) {
     if (birds[0].score > birds[1].score) {
@@ -426,33 +434,33 @@ void drawWin() { //Logan Funai
     textSize(110);
     text("VICTORY", 450, 80);
     textSize(170);
-    
-    if(birds[0].score>=125){
-      text("S", 620,300);
-    } else if(birds[0].score>=120){
-      text("A+", 620,300);
-    } else if(birds[0].score>=110){
-      text("A", 620,300);
-    } else if(birds[0].score>=100){
-      text("A-", 620,300);
-    } else if(birds[0].score>=90){
-      text("B+", 620,300);
-    } else if(birds[0].score>=80){
-      text("B", 620,300);
-    } else if(birds[0].score>=70){
-      text("B-", 620,300);
-    } else if(birds[0].score>=60){
-      text("C+", 620,300);
-    } else if(birds[0].score>=50){
-      text("C", 620,300);
-    } else if(birds[0].score>=40){
-      text("C-", 620,300);
-    } else if(birds[0].score>=35){
-      text("D+", 620,300);
-    } else if(birds[0].score>=30){
-      text("D", 620,300);
-    } else if(birds[0].score>=25){
-      text("D-", 620,300);
+
+    if (birds[0].score>=125) {
+      text("S", 620, 300);
+    } else if (birds[0].score>=120) {
+      text("A+", 620, 300);
+    } else if (birds[0].score>=110) {
+      text("A", 620, 300);
+    } else if (birds[0].score>=100) {
+      text("A-", 620, 300);
+    } else if (birds[0].score>=90) {
+      text("B+", 620, 300);
+    } else if (birds[0].score>=80) {
+      text("B", 620, 300);
+    } else if (birds[0].score>=70) {
+      text("B-", 620, 300);
+    } else if (birds[0].score>=60) {
+      text("C+", 620, 300);
+    } else if (birds[0].score>=50) {
+      text("C", 620, 300);
+    } else if (birds[0].score>=40) {
+      text("C-", 620, 300);
+    } else if (birds[0].score>=35) {
+      text("D+", 620, 300);
+    } else if (birds[0].score>=30) {
+      text("D", 620, 300);
+    } else if (birds[0].score>=25) {
+      text("D-", 620, 300);
     }
   }
 }
