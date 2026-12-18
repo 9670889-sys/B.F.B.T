@@ -2,7 +2,7 @@
 
 class Flag {
   // Member Variables
-  float x, y, w, h;
+  float x, y, w, h, heartLevel;
   PImage im;
 
   // Constructor
@@ -24,7 +24,11 @@ class Flag {
     levelEnd = (x<1200);
     if (x<=-200) {
       level=level+1;
+      heartLevel= heartLevel+1;
+      if(heartLevel == 3){
       birds[0].health = birds[0].health+1;
+      heartLevel = 0;
+      }
       x=4500;
       birds[0].score = birds[0].score + (3*level); 
       levelEnd = false;
