@@ -84,15 +84,17 @@ class Player {
     float deltaTime = ((float)deltaTime())/1000.0;
 
     //change velocity and position and cap speed
-    if (yvel > 5) {
-      yvel = 5;
+    if (yvel > 10) {
+      yvel = 10;
     }
-    if (y >= 470.0) {
+    if (y > 470.0) {
       y = 470.0;
     } else if (y < 15) {
       y = 15.0;
     }
-    yvel += deltaTime*grav;
+    if (!pause && screen == 'p') {
+      yvel += deltaTime*grav;
+    }
     y += yvel;
   }
 
@@ -100,6 +102,17 @@ class Player {
     if (screen=='p' && health > 0) {
       yvel = -3-(level*.4);
       flapTime = 10;
+    }
+  }
+
+  void down() {
+    if (screen=='p' && health > 0) {
+      if (yvel < 3+(level*.4)) {
+        yvel = 3+(level*.4);
+        flapTime = 10;
+      } else {
+        yvel += .3;
+      }
     }
   }
 
